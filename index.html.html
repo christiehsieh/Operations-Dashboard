@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>XMART 督導工作總表</title>
+<meta name="claude:search" content="門市督導與行政助理的線上工作紀錄，分為總表、巡店、任務、支援。總表顯示已處理與剩下的任務、各門店進度與優先處理順序。督導填寫巡店與任務進度、結果和照片，並把需要幫忙的事交給行政助理，行政助理回報執行結果和照片。可下載 A4 紀錄表 PDF 列印簽名。深藍、橘色與白色。Store visit log, task tracker, support requests.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1526);--ink:light-dark(#14284b,#eef2fa);--mute:light-dark(#55617a,#a9b6cf);--soft:light-dark(#f2f5fa,#16233b);--line:light-dark(#c9d2e1,#34466a);--or:#f28c28;--on:light-dark(#14284b,#f28c28);--ont:light-dark(#fff,#14284b);--ok:light-dark(#17693a,#7fdca4);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:24px;line-height:1.2}.w{max-width:1080px;margin:auto}.band{padding:clamp(22px,4vw,40px) max(4vw,16px)}.soft{background:var(--soft)}
+small,.m{color:var(--mute);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:46px;padding:8px 12px;width:100%}
+button{width:auto;cursor:pointer;font-weight:500}button.p{background:var(--or);border-color:var(--or);color:#14284b;font-weight:700;padding-inline:26px}button:disabled{opacity:.5;cursor:default}
+textarea{min-height:84px;resize:vertical}label,.lb{display:block;font-size:15px;font-weight:700}label>*{font-weight:400;margin-top:5px;font-size:16px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.ch button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--ont)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#14284b;color:#fff;padding:22px max(4vw,16px) 0;border-bottom:5px solid var(--or)}h1{font-size:clamp(28px,5vw,40px);line-height:1.1}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:16px}nav a{flex:none;color:#fff;text-decoration:none;padding:11px clamp(11px,3vw,22px);border-radius:8px 8px 0 0;font-weight:500}nav a[aria-current]{background:var(--or);color:#14284b;font-weight:700}
+#msg{padding:12px max(4vw,16px);background:var(--soft)}
+</style>
+<header><div class="w"><h1>XMART 督導工作總表</h1><p style="margin-top:6px;color:#c9d3e6">2027/01/01 起正式使用</p><nav aria-label="頁面分區"><a href="#sum">總表</a><a href="#fill">巡店</a><a href="#task">任務</a><a href="#help">支援<span id="bdg" hidden></span></a><a href="#print">列印</a></nav></div></header>
+<div id="msg" role="status">資料載入中…</div>
+<main>
+<section id="s-sum" hidden>
+<style>.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:18px;margin:20px 0 0}.big b{display:block;font-size:40px;line-height:1.1}.big .x b{color:var(--bad)}
+.pb{height:26px;border-radius:6px;overflow:hidden;background:var(--line);display:flex}.pb i{display:block;background:light-dark(#1f8a4c,#3fb673)}.pb i+i{background:#f28c28}
+.st{display:grid;grid-template-columns:120px minmax(0,1fr) 210px;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.st .pb{height:18px}.st .r{text-align:right}
+.q{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line);align-items:start;overflow-wrap:anywhere}.q>b{font-size:22px;line-height:1.3}.q h3{margin:4px 0;font-size:17px;line-height:1.4;white-space:pre-wrap}.q .top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr) auto}.st .pb{grid-column:1/-1;grid-row:2}.q{grid-template-columns:28px minmax(0,1fr)}.q button{grid-column:2;justify-self:start}.big{grid-template-columns:repeat(2,minmax(0,1fr))}.big b{font-size:34px}}</style>
+<div class="band soft"><div class="w"><div class="hd"><h2 id="sm-t">任務進度</h2><label>期間<select id="sm-m"></select></label></div><div class="pb" id="sm-b" role="img"></div><p class="m" style="margin-top:6px">綠色為已完成，橘色為進行中，灰色為其他未完成</p><div class="big" id="sm-n"></div></div></div>
+<div class="band"><div class="w"><div class="hd"><div><h2>優先處理順序</h2><p class="m">所有未完成事項：先看逾期，再看緊急與期限</p></div><label>門店<select id="sm-s"></select></label></div><div id="sm-q"></div></div></div>
+<div class="band soft"><div class="w"><h2 style="margin-bottom:14px">各門店進度</h2><div id="sm-st"></div><p class="m" style="margin-top:10px">一項任務若包含多家門店，會分別計入每一家。</p></div></div>
+</section>
+<section id="s-fill">
+<style>form{display:grid;gap:22px}.tm{display:flex;gap:6px}.tm input{flex:1}.tm button{flex:none}</style>
+<div class="band" id="fb"><div class="w"><form id="fm" novalidate>
+<h2 id="fh">新增巡店</h2>
+<div class="f"><div><div class="lb" id="l0">姓名</div><div class="ch" id="vnames" role="group" aria-labelledby="l0"></div><input id="v-name" type="hidden"></div><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
+<div><div class="lb" id="l1">門店</div><div class="ch" id="stores" role="group" aria-labelledby="l1"></div><input id="v-other" maxlength="40" placeholder="輸入門店名稱" aria-label="其他門店名稱" style="margin-top:10px" hidden></div>
+<div class="f tms"><div><label for="v-tin">到店時間</label><div class="tm"><input id="v-tin" type="time"><button type="button" data-now="v-tin">現在</button></div></div><div><label for="v-tout">離店時間</label><div class="tm"><input id="v-tout" type="time"><button type="button" data-now="v-tout">現在</button></div></div></div>
+<div><div class="lb" id="l2">任務（可複選）</div><div class="ch" id="tasks" role="group" aria-labelledby="l2"></div><textarea id="v-note" maxlength="600" aria-label="任務說明" placeholder="其他任務或補充說明" style="margin-top:10px"></textarea></div>
+<div class="row"><button class="p" id="sv">儲存紀錄</button><button type="button" id="cx" hidden>取消修改</button><span id="err" role="alert" style="color:var(--bad);font-weight:500"></span></div>
+</form></div></div>
+<style>.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:14px}.hd label{width:170px}.it{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.it>div{overflow-wrap:anywhere}@media(max-width:640px){.it{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="band soft"><div class="w"><div class="hd"><div><h2>巡店紀錄</h2><p class="m" id="cnt"></p></div><div class="row"><label>月份<select id="l-m"></select></label><label>姓名<select id="l-n"></select></label></div></div><div id="list"></div></div></div>
+</section>
+<section id="s-task" hidden>
+<style>#bdg{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:11px;background:#fff;color:#14284b;font-size:14px;line-height:22px;text-align:center;font-weight:700}
+.cd{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.cd h3{margin:2px 0 8px;font-size:18px;line-height:1.4;white-space:pre-wrap}.cd .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.cd dl{margin:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px 14px}.cd dt{color:var(--mute);font-size:15px}.cd dd{margin:0;white-space:pre-wrap}.cd .row{margin-top:12px}@media(max-width:560px){.cd dl{grid-template-columns:minmax(0,1fr);gap:0}.cd dd{margin-bottom:8px}}
+.tg{font-size:14px;font-weight:700;border-radius:6px;padding:2px 9px}.done{background:light-dark(#d9f2e1,#143d27);color:light-dark(#17693a,#a6ecc0)}.doing{background:light-dark(#dce9fb,#1b3763);color:light-dark(#1d4f9e,#bcd5ff)}.late{background:light-dark(#fbdcdc,#5a2323);color:light-dark(#b42318,#ffc4bf)}.todo{background:light-dark(#e2e5ea,#323d50);color:light-dark(#47505f,#d3dae6)}.wait{background:light-dark(#ffe3c2,#5c3a12);color:light-dark(#8a4200,#ffd6a3)}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.phs:empty{display:none}.pic{position:relative;width:92px;height:92px}.pic .im{width:100%;height:100%;padding:0;overflow:hidden;border-radius:8px;background:var(--soft)}.pic img{width:100%;height:100%;object-fit:cover;display:block;font-size:13px}.pic .rm{position:absolute;right:-6px;top:-6px;min-height:32px;width:32px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);font-size:18px;line-height:1}
+.pu{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}.pu input{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}.fl{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:1px dashed var(--or);border-radius:8px;cursor:pointer;font-weight:500}.pu:focus-within .fl{outline:3px solid var(--or);outline-offset:2px}
+.rp{border-inline-start:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:12px}</style>
+<div class="band" id="tb"><div class="w"><form id="tf" novalidate><h2 id="th">新增任務</h2>
+<div class="f"><label>督導姓名<input id="t-name" list="names" maxlength="40" autocomplete="off"></label><label>日期<input id="t-date" type="date"></label><label>工作分類（選填）<select id="t-cat"></select></label></div>
+<div><div class="lb" id="l6">門店（可複選）</div><div class="ch" id="tstore" role="group" aria-labelledby="l6"></div></div>
+<label>這次的任務是什麼<textarea id="t-title" maxlength="400" placeholder="例：重新規劃明湖店新品貨架"></textarea></label>
+<div class="f"><div><div class="lb" id="l7">緊急程度</div><div class="ch" id="tpri" role="group" aria-labelledby="l7"></div></div><label>完成期限（選填）<input id="t-due" type="date"></label></div>
+<div class="f" style="align-items:start"><label>目前狀態<select id="t-st"></select></label><label style="grid-column:span 1">進行到哪裡<textarea id="t-prog" maxlength="600" placeholder="目前進度、下一步"></textarea></label></div>
+<div><div class="lb" id="l5">是否需要協助</div><div class="ch" id="need" role="group" aria-labelledby="l5"></div><textarea id="t-needt" maxlength="400" aria-label="需要什麼協助" style="margin-top:10px" hidden></textarea><p class="m" id="nh" style="margin-top:6px" hidden>儲存後會自動出現在「支援」，行政助理可以直接處理。</p></div>
+<label>任務結果<textarea id="t-res" maxlength="800" placeholder="完成後填寫成果，也可以之後再補"></textarea></label>
+<div><div class="lb">任務照片</div><div class="phs" id="ph-t"></div><div class="pu" data-pu="t"><label class="fl cam" for="pc-t">拍照</label><input id="pc-t" data-pf="t" type="file" accept="image/*" capture="environment" tabindex="-1"><label class="fl" for="pf-t">選擇照片</label><input id="pf-t" data-pf="t" type="file" accept="image/*" multiple><small id="pm-t" role="status"></small></div></div>
+<div class="row"><button class="p" id="tsv">儲存任務</button><button type="button" id="tcx" hidden>取消</button><span id="terr" role="alert" style="color:var(--bad);font-weight:500"></span></div></form></div></div>
+<div class="band soft" id="tlb"><div class="w"><button class="p mo" id="tnew">新增任務</button><div class="hd"><div><h2>任務紀錄</h2><p class="m" id="tc"></p></div><div class="row"><label>門店<select id="t-s"></select></label><label>顯示<select id="t-f"><option value="o">未完成</option><option value="d">已完成</option><option value="">全部</option></select></label></div></div><div id="tl"></div></div></div>
+</section>
+<section id="s-help" hidden>
+<div class="band soft"><div class="w"><div class="hd"><div><h2>支援事項</h2><p class="m" id="hc"></p></div><div class="row" style="align-items:end"><label>顯示<select id="h-f"><option value="o">未完成</option><option value="d">已完成</option><option value="">全部</option></select></label><button class="p" id="hnew">督導新增支援</button></div></div><div id="hl"></div></div></div>
+<div class="band" id="hb" hidden><div class="w"><form id="hf" novalidate><h2 id="hh">新增支援</h2>
+<div class="f"><label>督導姓名<input id="h-from" list="names" maxlength="40" autocomplete="off"></label><label>希望完成日期（選填）<input id="h-due" type="date"></label></div>
+<label>需要行政助理支援什麼<textarea id="h-title" maxlength="600" placeholder="例：整理四家門市上週業績報表"></textarea></label>
+<div><div class="lb">參考照片</div><div class="phs" id="ph-h"></div><div class="pu" data-pu="h"><label class="fl cam" for="pc-h">拍照</label><input id="pc-h" data-pf="h" type="file" accept="image/*" capture="environment" tabindex="-1"><label class="fl" for="pf-h">選擇照片</label><input id="pf-h" data-pf="h" type="file" accept="image/*" multiple><small id="pm-h" role="status"></small></div></div>
+<div class="row"><button class="p" id="hsv">儲存支援</button><button type="button" id="hcx">取消</button><span id="herr" role="alert" style="color:var(--bad);font-weight:500"></span></div></form></div></div>
+</section>
+<section id="s-print" hidden>
+<style>#pv{display:grid;gap:24px;justify-content:center;grid-template-columns:minmax(0,794px)}#pv canvas{width:100%;height:auto;border:1px solid var(--line);background:#fff}.pf{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.pf label{width:200px}</style>
+<div class="band"><div class="w"><h2>列印紀錄表</h2><p class="m" style="margin:6px 0 16px">選擇表單、月份與姓名後下載 A4 PDF，即可列印並簽名。</p><div class="pf"><label>表單<select id="p-k"><option value="v">巡店紀錄表（給人資）</option><option value="t">任務紀錄表</option><option value="h">支援紀錄表</option></select></label><label>月份<select id="p-m"></select></label><label>姓名<select id="p-n"></select></label><button class="p" id="dl" disabled>下載 PDF</button></div><p id="pn" class="m" style="margin-top:12px"></p></div></div>
+<div class="band soft"><div id="pv"></div></div>
+</section>
+</main>
+<style>#toast{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#toast button{background:transparent;color:inherit;border-color:currentColor}</style>
+<style>dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));padding:22px;max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#000a}#lb{width:auto;max-width:calc(100% - 24px);padding:12px;text-align:center}#lb img{max-width:100%;max-height:calc(100dvh - 130px);display:block;margin:0 auto 10px;border-radius:6px}</style>
+<dialog id="rd" aria-labelledby="rh"><form id="rf" novalidate><div><h2 id="rh">行政助理回報</h2><p id="rt" style="margin-top:8px;white-space:pre-wrap"></p></div>
+<div class="f"><label>行政助理姓名<input id="r-by" list="names" maxlength="40" autocomplete="off"></label><label>狀態<select id="r-st"><option>處理中</option><option>已完成</option><option>待處理</option></select></label></div>
+<label>執行結果<textarea id="r-reply" maxlength="800" placeholder="做了什麼、結果如何"></textarea></label>
+<div><div class="lb">執行照片</div><div class="phs" id="ph-r"></div><div class="pu" data-pu="r"><label class="fl cam" for="pc-r">拍照</label><input id="pc-r" data-pf="r" type="file" accept="image/*" capture="environment" tabindex="-1"><label class="fl" for="pf-r">選擇照片</label><input id="pf-r" data-pf="r" type="file" accept="image/*" multiple><small id="pm-r" role="status"></small></div></div>
+<div class="row"><button class="p" id="rsv">儲存回報</button><button type="button" id="rcx">關閉</button><span id="rerr" role="alert" style="color:var(--bad);font-weight:500"></span></div></form></dialog>
+<dialog id="lb" aria-label="照片"><img id="lbi" alt="放大照片"><button id="lbx">關閉</button></dialog>
+<style>
+.mo,.cam{display:none}
+@media(max-width:640px){
+body{padding-bottom:78px}header{padding-top:14px;padding-bottom:12px;border-bottom-width:4px}h1{font-size:22px}header p{font-size:14px;margin-top:2px!important}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;gap:0;background:#14284b;border-top:1px solid #34466a;padding:6px 6px 8px}nav a{flex:1 1 0;padding:12px 2px;text-align:center;border-radius:8px;font-size:16px;white-space:nowrap}#bdg{margin-left:3px}
+.band{padding-block:20px}h2{font-size:21px}form{gap:20px}button,input,select{min-height:48px}
+#vnames,#stores,#tstore,#tasks,#need,#tpri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#vnames,#tpri{grid-template-columns:repeat(3,minmax(0,1fr))}.ch button{padding:8px 4px}#need button:first-child{grid-column:1/-1}
+.tms{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tms .tm{flex-direction:column}
+form>.row:last-child{position:sticky;bottom:67px;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;margin-bottom:-20px}form>.row:last-child .p{flex:1}form>.row:last-child [role=alert]{order:-1;flex:1 0 100%}form>.row:last-child [role=alert]:empty{display:none}
+dialog form>.row:last-child{bottom:-22px;margin-bottom:-22px;padding-bottom:16px}
+.cam{display:inline-flex}.fl{flex:1;justify-content:center}.pu small{flex:1 0 100%}
+.mo{display:block;width:100%;margin-bottom:22px}#tb{display:none}.addt #tb{display:block}.addt #tlb{display:none}.addt #tcx[hidden]{display:block!important}
+.it .row button,.cd>.row button{flex:1}.cd>.row .p{flex:1 0 100%}.hd .row{width:100%;flex-wrap:nowrap}.hd .row label{flex:1;width:auto}.hd>label{width:100%}.pf>*{width:100%!important}
+.q button{width:100%;grid-column:1/-1}#hnew{flex:none;padding-inline:14px}#toast{bottom:84px}
+}
+</style>
+<div id="toast" role="status" hidden><span></span><button>復原</button></div>
+<script>
+{
+// 門店與常用任務：需要增減時修改這兩行
+const NAMES=['KRIS','CHRISTIE','ALICIA'];
+const STORES=['新竹明湖','新竹德威','台南科工','高雄湖內'];
+const TASKS=['門市巡查','庫存及效期檢查','陳列與清潔檢查','缺失改善追蹤','促銷活動檢查','人員訓練與輔導','會議或溝通'];
+const CATS=['門市營運管理','商品及庫存管理','招募、排班、出勤及薪資','教育訓練及 SOP','門市銷售數據分析','每月促銷活動規劃','會員點數及 XMART APP','加盟訓練及營運輔導','其他'];
+const ALLS='不分門店',PRI=['緊急','一般','不急'],STS=['未開始','進行中','已完成','延遲','待主管確認'],CLS={'未開始':'todo','待處理':'late','進行中':'doing','處理中':'doing','已完成':'done','延遲':'late','待主管確認':'wait'},NEED=['不需要','需要行政助理','需要主管'];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date()),wd=s=>{const a=s.split('-');return'日一二三四五六'[new Date(+a[0],a[1]-1,+a[2]).getDay()]},sl=s=>s.replace(/-/g,'/'),ml=m=>m.slice(0,4)+' 年 '+(+m.slice(5))+' 月';
+const mn=t=>/^\d\d:\d\d$/.test(t||'')?+t.slice(0,2)*60+ +t.slice(3):null,stay=v=>{const a=mn(v.tin),b=mn(v.tout);return a!=null&&b!=null&&b>a?b-a:null},dur=m=>m==null?'':(m>=60?Math.floor(m/60)+' 小時':'')+(m%60?(m>=60?' ':'')+m%60+' 分':'');
+const txt=v=>[(Array.isArray(v.tasks)?v.tasks:[]).join('、'),v.note].filter(Boolean).join('；');
+let P=[],H=[],as=null,asN=false,te='',he='',re='',need=NEED[0],tT=false,ts=[],pri='一般';const PH={t:[],h:[],r:[]},OLD={t:[],h:[],r:[]},UP={t:0,h:0,r:0},SVB={t:'tsv',h:'hsv',r:'rsv'},MAXP=8;
+let V=[],db=null,dls=null,W=true,ready=false,ed='',store='',tk=[],dT=false,undo=null,tt,pages=[],seq=0,pt;
+const byT=(a,b)=>(a.date+(a.tin||'99')+a.id<b.date+(b.tin||'99')+b.id?-1:1);
+const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+const toast=(t,u)=>{$('toast').hidden=false;$('toast').firstElementChild.textContent=t;undo=u||null;$('toast').lastElementChild.hidden=!u;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)};
+$('toast').lastElementChild.onclick=()=>{undo?.();$('toast').hidden=true};
+const ERR={invalid_argument:'未儲存。您可能只有檢視權限，請擁有者調整權限。',quota_exceeded:'儲存空間已滿。'};
+const save=async(f,t,u)=>{if(!db){toast('尚未連線，內容還沒儲存。');return false}try{await f();toast(t,u);return true}catch(e){toast(ERR[e?.code]||'儲存失敗，請檢查網路後再試一次。');return false}};
+
+const vn=()=>{const c=$('v-name').value;$('vnames').innerHTML=[...NAMES,...(c&&!NAMES.includes(c)?[c]:[])].map(x=>`<button type="button" data-vn="${esc(x)}" aria-pressed="${x===c}">${esc(x)}</button>`).join('')};
+$('vnames').onclick=e=>{const x=e.target.dataset.vn;if(!x)return;$('v-name').value=x;for(const b of $('vnames').children)b.setAttribute('aria-pressed',b.dataset.vn===x)};
+const chips=()=>{vn();const b=(k,x,on)=>`<button type="button" data-${k}="${esc(x)}" aria-pressed="${on}">${esc(x)}</button>`;$('stores').innerHTML=[...STORES,'其他'].map(x=>b('s',x,store===x)).join('');$('tasks').innerHTML=TASKS.map(x=>b('t',x,tk.includes(x))).join('');$('v-other').hidden=store!=='其他'};
+$('stores').onclick=e=>{const x=e.target.dataset.s;if(!x)return;store=x;for(const b of $('stores').children)b.setAttribute('aria-pressed',b.dataset.s===x);$('v-other').hidden=x!=='其他';if(x==='其他')$('v-other').focus()};
+$('tasks').onclick=e=>{const x=e.target.dataset.t;if(!x)return;tk=tk.includes(x)?tk.filter(y=>y!==x):[...tk,x];e.target.setAttribute('aria-pressed',tk.includes(x))};
+document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const d=new Date();$(b.dataset.now).value=p2(d.getHours())+':'+p2(d.getMinutes())});
+$('v-date').onchange=()=>dT=true;const fresh=()=>{if(!dT&&!ed)$('v-date').value=today()};addEventListener('focus',fresh);
+const reset=()=>{ed='';if(!NAMES.includes($('v-name').value))$('v-name').value='';store='';tk=[];dT=false;for(const k of['tin','tout','note','other'])$('v-'+k).value='';fresh();$('fh').textContent='新增巡店';$('sv').textContent='儲存紀錄';$('cx').hidden=true;$('err').textContent='';chips()};$('cx').onclick=reset;
+$('fm').onsubmit=async e=>{e.preventDefault();if($('sv').disabled)return;fresh();
+ const g=k=>$('v-'+k).value.trim(),st=store==='其他'?g('other'):store,v={date:g('date'),name:g('name'),store:st,tin:g('tin'),tout:g('tout'),tasks:TASKS.filter(x=>tk.includes(x)).concat(tk.filter(x=>!TASKS.includes(x))),note:g('note')};
+ const er=!v.name?'請選擇姓名。':!v.date?'請選擇日期。':v.date>today()?'日期還沒到，請於巡店當天填寫。':!st?'請選擇門店。':!v.tasks.length&&!v.note?'請選擇或填寫任務。':v.tin&&v.tout&&mn(v.tout)<=mn(v.tin)?'離店時間需晚於到店時間。':'';
+ $('err').textContent=er;if(er)return;$('sv').disabled=true;
+ const o=V.find(x=>x.id===ed),id=ed||(db?db.collection('visits').doc().id:'');v.at=o?.at||Date.now();v.up=Date.now();
+ if(await save(()=>db.doc('visits/'+id).set(v),`${st} 的紀錄已儲存。`)){try{localStorage.setItem('xv-name',v.name)}catch{}$('l-m').dataset.want=v.date.slice(0,7);reset();draw()}
+ $('sv').disabled=!W};
+$('list').onclick=e=>{const{e:i,d}=e.target.dataset,v=V.find(x=>x.id===(i||d));if(!v)return;
+ if(i){ed=i;store=STORES.includes(v.store)?v.store:'其他';tk=[...(v.tasks||[])].filter(x=>TASKS.includes(x));const ex=(v.tasks||[]).filter(x=>!TASKS.includes(x));$('v-other').value=store==='其他'?v.store:'';for(const k of['name','date','tin','tout'])$('v-'+k).value=v[k]||'';$('v-note').value=[...ex,v.note].filter(Boolean).join('；');$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false;$('err').textContent='';chips();$('fb').scrollIntoView();$('vnames').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+ else{const{id,...b}=v;save(()=>db.doc('visits/'+id).delete(),'紀錄已刪除。',()=>save(()=>db.doc('visits/'+id).set(b),'已復原。'));if(ed===id)reset()}};
+
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}},okId=x=>typeof x==='string'&&/^[\w-]{8,64}$/.test(x),pa=a=>(Array.isArray(a)?a:[]).filter(okId);
+const pics=(a,rm)=>pa(a).map((x,i)=>`<div class="pic"><button type="button" class="im" data-lb="${x}" aria-label="放大照片 ${i+1}"><img src="/_blob/${x}" alt="照片 ${i+1}" loading="lazy"></button>${rm?`<button type="button" class="rm" data-rm="${rm}" data-x="${x}" aria-label="移除照片 ${i+1}">×</button>`:''}</div>`).join('');
+const wipe=x=>as&&as.delete(x).catch(()=>{});
+const pdraw=k=>{$('ph-'+k).innerHTML=pics(PH[k],k)+(asN?'<small>您目前的權限無法上傳照片，請聯絡頁面擁有者。</small>':'');document.querySelector(`[data-pu="${k}"]`).hidden=!as;$('pm-'+k).textContent=UP[k]?'照片上傳中…':PH[k].length?`${PH[k].length}／${MAXP} 張`:`最多 ${MAXP} 張`;$(SVB[k]).disabled=!W||UP[k]>0};
+const pset=(k,a)=>{PH[k]=[...pa(a)];OLD[k]=[...PH[k]];pdraw(k)};
+const pdrop=k=>{PH[k].filter(x=>!OLD[k].includes(x)).forEach(wipe);pset(k,[])};
+const pkeep=(k,keep)=>OLD[k].filter(x=>!keep.includes(x)).forEach(wipe);
+const shrink=async f=>{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw{code:'decode'}}const z=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*z));c.height=Math.max(1,Math.round(b.height*z));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close?.();return new Promise((y,n)=>c.toBlob(q=>q?y(q):n({code:'decode'}),'image/jpeg',.82))};
+const PE={decode:'這張照片無法讀取，請改用 JPG 或 PNG。',too_large:'照片太大，請換一張。',quota_or_state:'照片空間已滿，請先刪除舊照片。',not_granted:'您沒有上傳照片的權限，請擁有者調整。',rate_limited:'上傳太頻繁，請稍後再試。'};
+document.addEventListener('change',async e=>{const k=e.target.dataset?.pf;if(!k)return;const f=[...e.target.files];e.target.value='';let er='';const own=k==='t'?te:k==='h'?he:re;UP[k]++;pdraw(k);
+ for(const x of f){if(PH[k].length>=MAXP){er=`每筆最多 ${MAXP} 張照片。`;break}try{const a=await as.upload(await shrink(x));if((k==='t'?te:k==='h'?he:re)!==own||(k==='r'&&!$('rd').open)){wipe(a.id);continue}PH[k].push(a.id);pdraw(k)}catch(q){er=PE[q?.code]||'照片上傳失敗，請再試一次。'}}
+ UP[k]--;pdraw(k);if(er)$('pm-'+k).textContent=er});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb],[data-rm]');if(!b)return;if(b.dataset.lb){$('lbi').src='/_blob/'+b.dataset.lb;$('lb').showModal();return}const k=b.dataset.rm,x=b.dataset.x;PH[k]=PH[k].filter(y=>y!==x);if(!OLD[k].includes(x))wipe(x);pdraw(k)});
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic'))t.alt='照片無法顯示'},true);
+$('lbx').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};
+
+// 任務
+$('t-cat').innerHTML='<option value="">未分類</option>'+CATS.map(x=>`<option>${x}</option>`).join('');$('t-st').innerHTML=STS.map(x=>`<option>${x}</option>`).join('');$('t-st').value='進行中';
+const sto=v=>(Array.isArray(v.stores)?v.stores:[]).filter(x=>typeof x==='string'),stx=v=>sto(v).join('、')||'未指定門店',dn=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>x-(i===1)))-Date.UTC(...a.split('-').map((x,i)=>x-(i===1))))/864e5);
+const sp=()=>{const f=(k,x,on)=>`<button type="button" data-${k}="${x}" aria-pressed="${on}">${x}</button>`;$('tstore').innerHTML=[...STORES,ALLS,...ts.filter(x=>!STORES.includes(x)&&x!==ALLS)].map(x=>f('ts',esc(x),ts.includes(x))).join('');$('tpri').innerHTML=PRI.map(x=>f('pr',x,pri===x)).join('')};
+const re2=(k,x)=>{sp();document.querySelector(`[data-${k}="${CSS.escape(x)}"]`)?.focus()};
+$('tstore').onclick=e=>{const x=e.target.dataset.ts;if(!x)return;ts=ts.includes(x)?ts.filter(y=>y!==x):x===ALLS?[ALLS]:[...ts.filter(y=>y!==ALLS),x];re2('ts',x)};$('tpri').onclick=e=>{const x=e.target.dataset.pr;if(!x)return;pri=x;re2('pr',x)};
+// 急迫度：0 逾期、1 緊急或延遲、2 三天內到期、3 其他
+const urg=v=>{const d=v.due?dn(today(),v.due):null,g=[];let n=v.pri==='不急'?4:3;if(d!=null&&d>=0&&d<=3)n=2;if(v.pri==='緊急'||v.st==='延遲')n=1;if(d!=null&&d<0)n=0;if(d!=null)g.push([d<0?`逾期 ${-d} 天`:d===0?'今天到期':d<=3?`剩 ${d} 天`:`期限 ${sl(v.due).slice(5)}`,d<0?'late':d<=3?'wait':'todo']);if(v.pri==='緊急')g.unshift(['緊急','late']);return{n,g}};
+const tgs=v=>v.st==='已完成'?(v.pri==='緊急'?`<span class="tg todo">緊急</span>`:''):urg(v).g.map(x=>`<span class="tg ${x[1]}">${x[0]}</span>`).join('');
+const bar=(d,g,n)=>n?`<i style="width:${d/n*100}%"></i><i style="width:${g/n*100}%"></i>`:'';
+function summary(){
+ opt($('sm-m'),[['','全部時間'],...[...new Set([today().slice(0,7),...P.map(v=>v.date.slice(0,7))])].sort().reverse().map(m=>[m,ml(m)])]);const so=[['','全部門店'],...[...new Set([...STORES,ALLS,...P.flatMap(sto)])].map(x=>[x,x])];opt($('sm-s'),so);opt($('t-s'),so);
+ const m=$('sm-m').value,A=P.filter(v=>v.date.startsWith(m)),fin=x=>x.filter(v=>v.st==='已完成').length,go=x=>x.filter(v=>v.st==='進行中').length,od=x=>x.filter(v=>v.st!=='已完成'&&v.due&&v.due<today()).length,ug=x=>x.filter(v=>v.st!=='已完成'&&v.pri==='緊急').length,d=fin(A),n=A.length;
+ $('sm-t').textContent=n?`已處理 ${d}／${n} 項任務，剩下 ${n-d} 項`:ready?'還沒有任務':'任務進度';$('sm-b').innerHTML=bar(d,go(A),n);$('sm-b').setAttribute('aria-label',`已完成 ${d} 項，進行中 ${go(A)} 項，共 ${n} 項`);
+ const hp=H.filter(v=>v.st!=='已完成').length;$('sm-n').innerHTML=[[n?Math.round(d/n*100)+'%':'–','完成率'],[n-d,'剩下任務'],[ug(A),'緊急未完成',ug(A)],[od(A),'已逾期',od(A)],[A.filter(v=>v.st==='待主管確認'||(v.st!=='已完成'&&v.need===NEED[2])).length,'等待主管'],[hp,'支援未完成（全部）']].map(x=>`<div class="${x[2]?'x':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ const f=$('sm-s').value,Q=[...P.filter(v=>v.st!=='已完成'&&(!f||sto(v).includes(f))).map(v=>({v,k:'t'})),...(f?[]:H.filter(v=>v.st!=='已完成'&&!P.some(p=>p.id===v.task&&p.st!=='已完成')).map(v=>({v,k:'h'})))].map(x=>({...x,u:urg(x.v)})).sort((a,b)=>a.u.n-b.u.n||((a.v.due||'9')<(b.v.due||'9')?-1:(a.v.due||'9')>(b.v.due||'9')?1:(a.v.at||0)-(b.v.at||0)));
+ $('sm-q').innerHTML=Q.map(({v,k},i)=>{const h=k==='t'&&H.find(x=>x.id==='t_'+v.id);return`<div class="q"><b>${i+1}</b><div><div class="top">${tgs(v)}${tag(v.st)}<small>${k==='t'?esc(stx(v))+'，'+esc(v.name):'支援，督導 '+esc(v.from)+(v.by?'，行政 '+esc(v.by):'')}</small></div><h3>${esc(v.title)}</h3>${v.prog?`<small>進度：${esc(v.prog)}</small><br>`:''}${v.needt?`<small>${esc(v.need)}：${esc(v.needt)}${h?`（${esc(h.st)}）`:''}</small>`:''}</div><button data-${k==='t'?'te':'hr'}="${esc(v.id)}">${k==='t'?(W?'更新':'查看'):'處理'}</button></div>`}).join('')||`<p class="m">${ready?'目前沒有未完成的事項。':''}</p>`;
+ $('sm-st').innerHTML=[...STORES,ALLS,...so.slice(1).map(x=>x[0]).filter(x=>!STORES.includes(x)&&x!==ALLS)].map(x=>{const L=A.filter(v=>sto(v).includes(x)),e=fin(L),o=od(L),g=ug(L);return`<div class="st"><b>${esc(x)}</b><div class="pb">${bar(e,go(L),L.length)}</div><div class="r">${L.length?`完成 ${e}／${L.length}，剩 ${L.length-e}`:'沒有任務'}${o||g?`<br><small style="color:var(--bad);font-weight:700">${[g&&'緊急 '+g,o&&'逾期 '+o].filter(Boolean).join('，')}</small>`:''}</div></div>`}).join('')}
+$('sm-m').onchange=$('sm-s').onchange=()=>summary();$('t-s').onchange=()=>tasks();
+$('sm-q').onclick=e=>{const{te:a,hr}=e.target.dataset;if(!a&&!hr)return;if(!W){location.hash=a?'task':'help';return}const v=(a?P:H).find(x=>x.id===(a||hr));if(!v)return;if(a){history.pushState(null,'','#task');route();tedit(v)}else hrep(v)};
+const nd=()=>{$('need').innerHTML=NEED.map(x=>`<button type="button" data-n="${x}" aria-pressed="${need===x}">${x}</button>`).join('');$('t-needt').hidden=need===NEED[0];$('t-needt').placeholder=need===NEED[1]?'請行政助理幫忙什麼':'需要主管協助或決定什麼';$('nh').hidden=need!==NEED[1]};
+$('need').onclick=e=>{const x=e.target.dataset.n;if(!x)return;need=x;nd();if(need!==NEED[0])$('t-needt').focus()};
+$('t-date').onchange=()=>tT=true;const tfresh=()=>{if(!tT&&!te)$('t-date').value=today()};addEventListener('focus',tfresh);
+const tform=on=>{document.body.classList.toggle('addt',on);if(on)$('tb').scrollIntoView()};$('tnew').onclick=()=>tform(true);
+const treset=()=>{const b=document.body.classList.contains('addt');tform(false);if(b&&innerWidth<=640&&!$('s-task').hidden)scrollTo(0,0);te='';tT=false;need=NEED[0];for(const k of['title','prog','needt','res','cat'])$('t-'+k).value='';$('t-due').value='';ts=[];pri='一般';sp();$('t-st').value='進行中';tfresh();$('th').textContent='新增任務';$('tsv').textContent='儲存任務';$('tcx').hidden=true;$('terr').textContent='';nd();pset('t',[])};$('tcx').onclick=()=>{pdrop('t');treset()};
+const sync=async(id,v)=>{const k='t_'+id,o=H.find(x=>x.id===k);if(v&&v.need===NEED[1]){if(o)await db.doc('helps/'+k).update({from:v.name,title:v.needt,up:Date.now()});else await db.doc('helps/'+k).set({date:today(),from:v.name,title:v.needt,due:'',ph:[],st:'待處理',by:'',reply:'',rph:[],hon:'',task:id,at:Date.now(),up:Date.now()})}else if(o&&o.st==='待處理'&&!o.reply)await db.doc('helps/'+k).delete()};
+$('tf').onsubmit=async e=>{e.preventDefault();if($('tsv').disabled)return;tfresh();const g=k=>$('t-'+k).value.trim(),o=P.find(x=>x.id===te),v={name:g('name'),date:g('date'),cat:g('cat'),title:g('title'),st:g('st'),prog:g('prog'),need,needt:need===NEED[0]?'':g('needt'),res:g('res'),ph:[...PH.t],stores:[...STORES,ALLS].filter(x=>ts.includes(x)).concat(ts.filter(x=>!STORES.includes(x)&&x!==ALLS)),pri,due:g('due')};
+ const er=!v.name?'請填寫督導姓名。':!v.date?'請選擇日期。':!v.stores.length?'請選擇門店。':!v.title?'請填寫任務內容。':need!==NEED[0]&&!v.needt?'請說明需要什麼協助。':v.st==='已完成'&&!v.res?'請填寫任務結果，再設為已完成。':'';$('terr').textContent=er;if(er)return;
+ v.done=v.st==='已完成'?(o?.done||today()):'';v.at=o?.at||Date.now();v.up=Date.now();const id=te||(db?db.collection('tasks').doc().id:'');$('tsv').disabled=true;
+ if(await save(async()=>{await db.doc('tasks/'+id).set(v);await sync(id,v)},v.need===NEED[1]?'任務已儲存，並已列入支援。':'任務已儲存。')){ls('xw-督導',v.name);pkeep('t',v.ph);if($('t-f').value&&($('t-f').value==='d')!==(v.st==='已完成'))$('t-f').value='';treset();draw()}$('tsv').disabled=!W};
+const row2=(a,b)=>b?`<dt>${a}</dt><dd>${esc(b)}</dd>`:'',tag=x=>`<span class="tg ${CLS[x]||'todo'}">${esc(x)}</span>`,dd=x=>x?sl(x).slice(5)+'（'+wd(x)+'）':'';
+const rep=h=>h.by||h.reply||pa(h.rph).length?`<div class="rp"><b>行政助理${h.by?' '+esc(h.by):''}</b> ${h.st==='已完成'&&h.hon?`<small>${dd(h.hon)}完成</small>`:''}${h.reply?`<div style="white-space:pre-wrap">${esc(h.reply)}</div>`:''}<div class="phs">${pics(h.rph)}</div></div>`:'';
+const fil=(A,f)=>A.filter(v=>!f||(v.st==='已完成')===(f==='d')).sort((a,b)=>(b.up||0)-(a.up||0)).slice(0,200);
+function tasks(){const sf=$('t-s').value,L=fil(P.filter(v=>!sf||sto(v).includes(sf)),$('t-f').value),n=P.filter(v=>v.st!=='已完成').length;$('tc').textContent=P.length?`未完成 ${n} 件，已完成 ${P.length-n} 件`:'';
+ $('tl').innerHTML=L.map(v=>{const h=H.find(x=>x.id==='t_'+v.id);return`<div class="cd"><div class="top">${tgs(v)}${tag(v.st)}<b>${esc(stx(v))}</b><small>${dd(v.date)}，${esc(v.name)}${v.cat?'，'+esc(v.cat):''}${v.done?'，'+dd(v.done)+'完成':''}</small></div><h3>${esc(v.title)}</h3><dl>${row2('進行到哪裡',v.prog)}${v.needt?`<dt>需要協助</dt><dd><b>${esc(v.need.replace('需要',''))}：</b>${esc(v.needt)}${h?` ${tag(h.st)}`:''}</dd>`:''}${row2('任務結果',v.res)}</dl><div class="phs">${pics(v.ph)}</div>${h?rep(h):''}${W?`<div class="row"><button data-te="${esc(v.id)}">更新任務</button><button data-td="${esc(v.id)}">刪除</button></div>`:''}</div>`}).join('')||`<p class="m">${ready?'這裡目前沒有任務。':''}</p>`}
+const gone=(c,id,a)=>setTimeout(()=>{if(ready&&!(c==='tasks'?P:H).some(x=>x.id===id))a.forEach(wipe)},9500);
+const rmv=(c,v,t,x)=>{const{id,...b}=v;return save(async()=>{await db.doc(c+'/'+id).delete();await x?.()},t,()=>save(async()=>{await db.doc(c+'/'+id).set(b);if(c==='tasks')await sync(id,b)},'已復原。')).then(k=>k&&gone(c,id,[...pa(v.ph),...pa(v.rph)]))};
+$('tl').onclick=e=>{const{te:a,td:d}=e.target.dataset,v=P.find(x=>x.id===(a||d));if(!v)return;if(d){if(te===d)treset();rmv('tasks',v,'任務已刪除。',()=>sync(v.id,null));return}tedit(v)};
+const tedit=v=>{tform(true);pdrop('t');te=v.id;ts=[...sto(v)];pri=PRI.includes(v.pri)?v.pri:'一般';$('t-due').value=v.due||'';sp();need=NEED.includes(v.need)?v.need:NEED[0];for(const k of['name','date','cat','title','st','prog','needt','res'])$('t-'+k).value=v[k]||'';$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false;$('terr').textContent='';nd();pset('t',v.ph);$('tb').scrollIntoView();if(innerWidth>640)$('t-prog').focus({preventScroll:true})};
+$('t-f').onchange=()=>tasks();
+
+// 支援
+const hreset=()=>{he='';$('h-title').value=$('h-due').value='';$('hh').textContent='新增支援';$('herr').textContent='';$('hb').hidden=true;pset('h',[])};$('hcx').onclick=()=>{pdrop('h');hreset()};
+const hopen=()=>{$('hb').hidden=false;$('hb').scrollIntoView();$(($('h-from').value?'h-title':'h-from')).focus({preventScroll:true})};
+$('hnew').onclick=()=>{if(he){pdrop('h');hreset()}$('h-from').value||=ls('xw-督導')||ls('xv-name')||'';hopen()};
+$('hf').onsubmit=async e=>{e.preventDefault();if($('hsv').disabled)return;const g=k=>$('h-'+k).value.trim(),v={from:g('from'),title:g('title'),due:g('due'),ph:[...PH.h],up:Date.now()},er=!v.from?'請填寫督導姓名。':!v.title?'請填寫需要支援的內容。':'';$('herr').textContent=er;if(er)return;$('hsv').disabled=true;
+ if(await save(()=>he?db.doc('helps/'+he).update(v):db.doc('helps/'+db.collection('helps').doc().id).set({...v,date:today(),st:'待處理',by:'',reply:'',rph:[],hon:'',at:Date.now()}),'支援已儲存，行政助理可以看到。')){ls('xw-督導',v.from);pkeep('h',v.ph);hreset();$('s-help').scrollIntoView()}$('hsv').disabled=!W};
+function helps(){const L=fil(H,$('h-f').value),n=H.filter(v=>v.st==='待處理').length,m=H.filter(v=>v.st==='處理中').length;$('hc').textContent=H.length?`待處理 ${n} 件，處理中 ${m} 件，已完成 ${H.length-n-m} 件`:'';$('bdg').hidden=!(n+m);$('bdg').textContent=n+m;$('hnew').hidden=!W;
+ $('hl').innerHTML=L.map(v=>{const l=v.st!=='已完成'&&v.due&&v.due<today();return`<div class="cd"><div class="top">${tag(v.st)}<small>${dd(v.date)}，督導 ${esc(v.from)}</small>${v.due?`<small style="${l?'color:var(--bad);font-weight:700':''}">${l?'已逾期，':''}希望 ${dd(v.due)}完成</small>`:''}</div><h3>${esc(v.title)}</h3>${v.task?`<small>來自任務：${esc(P.find(x=>x.id===v.task)?.title||'原任務已刪除')}</small>`:''}<div class="phs">${pics(v.ph)}</div>${rep(v)}${W?`<div class="row"><button class="p" data-hr="${esc(v.id)}">${v.st==='待處理'?'行政助理接手':'更新回報'}</button><button data-he="${esc(v.id)}">修改內容</button><button data-hd="${esc(v.id)}">刪除</button></div>`:''}</div>`}).join('')||`<p class="m">${ready?'這裡目前沒有支援事項。':''}</p>`}
+$('h-f').onchange=()=>helps();
+$('hl').onclick=e=>{const{hr,he:a,hd}=e.target.dataset,v=H.find(x=>x.id===(hr||a||hd));if(!v)return;
+ if(hd){if(he===hd)hreset();rmv('helps',v,'支援已刪除。')}
+ if(a){pdrop('h');he=a;$('h-from').value=v.from;$('h-title').value=v.title;$('h-due').value=v.due||'';$('hh').textContent='修改支援';pset('h',v.ph);hopen()}
+ if(hr)hrep(v)};
+const hrep=v=>{re=v.id;$('rt').textContent=v.title;$('r-by').value=v.by||ls('xw-行政助理');$('r-st').value=v.st==='待處理'?'處理中':v.st;$('r-reply').value=v.reply||'';$('rerr').textContent='';pset('r',v.rph);$('rd').showModal()};
+const rclose=()=>{re='';if($('rd').open)$('rd').close()};$('rcx').onclick=()=>{pdrop('r');rclose()};$('rd').oncancel=e=>{e.preventDefault();$('rcx').click()};
+$('rf').onsubmit=async e=>{e.preventDefault();if($('rsv').disabled)return;const g=k=>$('r-'+k).value.trim(),o=H.find(x=>x.id===re),v={by:g('by'),st:g('st'),reply:g('reply'),rph:[...PH.r],up:Date.now()},er=!v.by?'請填寫行政助理姓名。':v.st==='已完成'&&!v.reply?'請填寫執行結果，再設為已完成。':'';$('rerr').textContent=er;if(er)return;v.hon=v.st==='已完成'?(o?.hon||today()):'';$('rsv').disabled=true;
+ if(await save(()=>db.doc('helps/'+re).update(v),v.st==='已完成'?'支援已完成。':'回報已儲存。')){ls('xw-行政助理',v.by);pkeep('r',v.rph);if(v.st==='已完成'&&$('h-f').value==='o')$('h-f').value='';rclose();pset('r',[]);draw()}else $('rerr').textContent='儲存失敗，請再試一次。';$('rsv').disabled=!W};
+
+const opt=(el,a,keep)=>{const c=el.dataset.want||el.value;delete el.dataset.want;el.innerHTML=a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');el.value=a.some(x=>x[0]===c)?c:a[0]?.[0]??''};
+const src=()=>({v:V,t:P,h:H})[$('p-k').value],who=v=>v.from!==undefined?[v.from,v.by].filter(Boolean):[v.name],names=(m,A=V)=>[...new Set(A.filter(v=>v.date.startsWith(m)).flatMap(who))].sort();
+function draw(){
+ const ms=[...new Set([today().slice(0,7),...V.map(v=>v.date.slice(0,7))])].sort().reverse().map(m=>[m,ml(m)]);opt($('l-m'),ms);opt($('p-m'),[...new Set([today().slice(0,7),...src().map(v=>v.date.slice(0,7))])].sort().reverse().map(m=>[m,ml(m)]));
+ $('names').innerHTML=[...new Set([...NAMES,...[...V,...P,...H].flatMap(who)])].map(n=>`<option value="${esc(n)}">`).join('');
+ const m=$('l-m').value;opt($('l-n'),[['','全部人員'],...names(m).map(n=>[n,n])]);const n=$('l-n').value,L=V.filter(v=>v.date.startsWith(m)&&(!n||v.name===n)).sort(byT).reverse();
+ $('cnt').textContent=L.length?`${new Set(L.map(v=>v.date)).size} 天，共 ${L.length} 次巡店`:'';
+ $('list').innerHTML=L.map(v=>`<div class="it"><div><b>${sl(v.date).slice(5)}（${wd(v.date)}）</b><br><small>${esc(v.tin||'--:--')} – ${esc(v.tout||'--:--')}</small></div><div><b>${esc(v.store)}</b> <small>${esc(v.name)}${stay(v)?'，'+dur(stay(v)):''}</small><br>${esc(txt(v))}</div>${W?`<div class="row"><button data-e="${esc(v.id)}">修改</button><button data-d="${esc(v.id)}">刪除</button></div>`:''}</div>`).join('')||`<p class="m">${ready?'這個月還沒有巡店紀錄。':''}</p>`;
+ $('fb').hidden=!W;const pm=$('p-m').value,ns=names(pm,src());opt($('p-n'),[...ns.map(x=>[x,x]),...(ns.length>1?[['*','全部人員（每人分頁）']]:[])]);summary();tasks();helps();print()}
+$('l-m').onchange=$('l-n').onchange=$('p-m').onchange=$('p-k').onchange=draw;$('p-n').onchange=()=>print();
+
+const PW=794,PGH=1123,SC=2.1,FF='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',NV='#14284b',GR='#55617a';
+const np=a=>pa(a).length?`\n照片：${pa(a).length} 張（請見線上紀錄）`:'';
+const body=(v,k)=>k==='t'?(v.pri==='緊急'?'【緊急】':'')+v.title+(v.due?'\n期限：'+sl(v.due):'')+(v.prog?'\n進度：'+v.prog:'')+(v.needt?'\n'+v.need+'協助：'+v.needt:'')+(v.res?'\n結果：'+v.res:'')+np(v.ph):v.title+(v.reply?'\n執行結果：'+v.reply:'')+np([...pa(v.ph),...pa(v.rph)]);
+function paint(name,m){
+ const KD=$('p-k').value,G=KD!=='v',TT={v:'巡店紀錄表',t:'任務紀錄表',h:'支援紀錄表'}[KD],L=40,R=PW-40,D=src().filter(v=>who(v).includes(name)&&v.date.startsWith(m)).sort(byT),out=[],X=G?[L+6,L+92,L+216,R-128,R-50]:[L+6,L+92,L+186,L+236,L+286,L+362];let c,y;
+ const T=(t,x,Y,z=12,w=400,col='#111827',al='left')=>{c.font=`${w} ${z}px ${FF}`;c.fillStyle=col;c.textAlign=al;c.fillText(t,x,Y)},line=(x,Y,X2,col='#c3ccda')=>{c.strokeStyle=col;c.lineWidth=.8;c.beginPath();c.moveTo(x,Y);c.lineTo(X2,Y);c.stroke()};
+ const wrap=(t,w,z)=>{c.font=`400 ${z}px ${FF}`;const o=[];for(const pa of String(t).split('\n')){let l='';for(const k of pa.match(/[\w.,:%\/-]+|\s|./gu)||[''])for(const g of c.measureText(k).width>w?[...k]:[k]){if(l&&c.measureText(l+g).width>w){o.push(l);l=g.trim()}else l+=g}o.push(l)}return o};
+ const cut=(t,w,z)=>{const a=wrap(t,w,z);return a.length>1?a[0].slice(0,-1)+'…':a[0]};
+ const heads=()=>{c.fillStyle=NV;c.fillRect(L,y,R-L,28);(KD==='t'?['日期','門店／分類','任務內容與結果','狀態','完成日']:KD==='h'?['日期','督導／行政','支援內容與結果','狀態','完成日']:['日期','門店','到店','離店','停留時間','任務內容']).forEach((h,i)=>T(h,X[i],y+19,12,700,'#fff'));y+=28};
+ const page=()=>{const v=document.createElement('canvas');v.width=Math.round(PW*SC);v.height=Math.round(PGH*SC);v.setAttribute('role','img');v.setAttribute('aria-label',`${name} ${ml(m)}${TT}第 ${out.length+1} 頁`);c=v.getContext('2d');c.scale(SC,SC);c.fillStyle='#fff';c.fillRect(0,0,PW,PGH);out.push(v);T('XMART '+TT,L,60,24,700,NV);T(ml(m),R,60,18,500,NV,'right');c.fillStyle='#f28c28';c.fillRect(L,73,R-L,3);T('姓名：'+cut(name,360,15),L,102,15,700);T('製表日期：'+sl(today()),R,102,12,400,GR,'right');y=120};
+ page();
+ const mt=D.reduce((a,v)=>a+(stay(v)||0),0),nt=D.filter(v=>stay(v)==null).length,fin=D.filter(v=>v.st==='已完成').length,K=G?[[D.length,KD==='t'?'任務件數':'支援件數'],[fin,'已完成'],[D.length-fin,'未完成'],[KD==='t'?D.filter(v=>v.needt).length:D.filter(v=>v.st==='待處理').length,KD==='t'?'需要協助':'待處理']]:[[new Set(D.map(v=>v.date)).size,'巡店天數'],[D.length,'巡店次數'],[new Set(D.map(v=>v.store)).size,'巡查門店數'],[dur(mt)||'–','停留時間合計'],[nt,'未填完整時間（次）']],kw=(R-L)/K.length;
+ c.fillStyle='#f2f5fa';c.fillRect(L,y,R-L,62);K.forEach((k,i)=>{T(String(k[0]),L+kw*(i+.5),y+30,18,700,NV,'center');T(k[1],L+kw*(i+.5),y+50,11,400,GR,'center')});y+=78;heads();
+ let pd='';D.forEach(v=>{let w=G?wrap(body(v,KD),X[3]-X[2]-10,12):wrap(txt(v),R-X[5]-6,12);const s=G?wrap(KD==='t'?stx(v)+(v.cat?'\n'+v.cat:''):v.from+(v.by?'\n'+v.by:''),114,12):wrap(v.store,88,12),h=Math.max(w.length,s.length)*18+12;if(y+Math.min(h,PGH-240)>PGH-60){page();heads();pd=''}
+  const b=y+20;if(v.date!==pd)T(sl(v.date).slice(5)+'（'+wd(v.date)+'）',X[0],b,12,500);pd=v.date;s.forEach((l,i)=>T(l,X[1],b+i*18,12,500));if(G){T(v.st,X[3],b,12,v.st==='延遲'?700:400,v.st==='延遲'?'#b3261e':'#111827');const f=v.done||v.hon;T(f?sl(f).slice(5):'–',X[4],b,12);let q=b;w.forEach(l=>{if(q>PGH-60){page();heads();q=y+20}T(l,X[2],q,12);q+=18});y=Math.max(q-8,b+s.length*18-8);line(L,y,R);return}T(v.tin||'未填',X[2],b,12,400,v.tin?'#111827':'#b3261e');T(v.tout||'未填',X[3],b,12,400,v.tout?'#111827':'#b3261e');T(dur(stay(v))||'–',X[4],b,12);w.forEach((l,i)=>T(l,X[5],b+i*18,12));y+=h;line(L,y,R)});
+ if(y+190>PGH-50)page();y=PGH-210;T(G?'內容由填寫人員自行填報，請主管核對後簽名。':'時間由督導自行填報，並非打卡紀錄；請人資與出勤紀錄核對。',L,y,11.5,400,GR);y+=16;line(L,y,R,NV);
+ const sw=(R-L-40)/3;(KD==='h'?['督導','行政助理','主管']:['督導','主管','人資']).forEach((n,i)=>{const x=L+i*(sw+20);T(n+'簽名',x,y+26,13,700,NV);line(x,y+92,x+sw,NV);T('日期：',x,y+114,12,400,GR)});
+ out.forEach((v,i)=>{c=v.getContext('2d');T(`${i+1}／${out.length}`,PW/2,PGH-28,11,400,GR,'center')});return out}
+function print(){clearTimeout(pt);if($('s-print').hidden)return;pt=setTimeout(async()=>{const n=++seq,m=$('p-m').value,s=$('p-n').value,ps=s==='*'?names(m,src()):s?[s]:[];
+ const t='XMART巡店紀錄表年月姓名：製表日期天數次門查停留時間合計未填完整（）一二三四五六到離任務內容小分由督導自行報並非打卡；請人資與出勤核對簽主管0123456789:/–…、，'+STS.join('')+NEED.join('')+STORES.join('')+ALLS+'【緊急】期限指定門店分類'+'件數已完成未處理中支援行政助理分類結果進度協助執行照片張見線上容寫後'+JSON.stringify(src().filter(v=>v.date.startsWith(m)));
+ await Promise.race([Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 14px "Noto Sans TC"`,t))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);if(n!==seq)return;
+ pages=ps.flatMap(p=>paint(p,m));$('pv').replaceChildren(...pages);$('dl').disabled=!pages.length||!dls;
+ $('pn').textContent=!pages.length?(ready?'這個月還沒有紀錄。':''):!dls?'目前無法下載檔案，請登入 Claude 後在瀏覽器開啟此頁。':m===today().slice(0,7)?'本月尚未結束，建議月底再列印正式版本。':''},120)}
+function pdf(cs){const en=new TextEncoder(),B=[],off=[];let n=0;const put=x=>{const b=typeof x==='string'?en.encode(x):x;B.push(b);n+=b.length},obj=(i,...x)=>{off[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${cs.length}/Kids[${cs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+ cs.forEach((v,i)=>{const k=3+i*3,j=Uint8Array.from(atob(v.toDataURL('image/jpeg',.92).split(',')[1]),h=>h.charCodeAt(0)),s='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+2} 0 R>>>>/Contents ${k+1} 0 R>>`);obj(k+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);obj(k+2,`<</Type/XObject/Subtype/Image/Width ${v.width}/Height ${v.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream')});
+ const x=n,N=off.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(B,{type:'application/pdf'})}
+$('dl').onclick=async()=>{const b=$('dl');b.disabled=true;const s=$('p-n').value,w=s==='*'?'全部人員':s.replace(/[^\p{L}\p{N} _-]/gu,'');try{await dls.save({filename:`XMART${{v:'巡店',t:'任務',h:'支援'}[$('p-k').value]}紀錄表-${$('p-m').value}-${w}.pdf`,data:pdf(pages)});toast('已下載，開啟 PDF 即可列印。')}catch(e){toast(e?.code==='declined'?'已取消下載。':'無法下載，請改用電腦瀏覽器開啟。')}b.disabled=false};
+const route=()=>{const TB=['sum','fill','task','help','print'],x=location.hash.slice(1),h=TB.includes(x)?x:'sum';for(const k of TB)$('s-'+k).hidden=k!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));print()};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const F=['name','date','tin','tout','note','other'],G2=['t-name','t-date','t-cat','t-title','t-st','t-prog','t-needt','t-res','h-from','h-title','h-due','r-by','r-st','r-reply','t-due'];
+const start=async h=>{
+ try{const x=localStorage.getItem('xv-name');$('v-name').value=NAMES.includes(x)?x:''}catch{}
+ if(h.f){F.forEach((k,i)=>$('v-'+k).value=h.f[i]||'');({store,tk,ed,dT}=h);if(ed){$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false}}
+ $('t-name').value=$('h-from').value=ls('xw-督導')||$('v-name').value;
+ if(h.g){G2.forEach((k,i)=>$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k];OLD[k]=h.OLD[k]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
+ fresh();tfresh();nd();sp();for(const k in PH)pdraw(k);chips();route();draw();
+ if(!window.claude?.use){say('此檢視無法連線資料庫，請在 Claude 開啟此頁。');return}
+ claude.use('assets').then(a=>{as=a;asN=!a;for(const k in PH)pdraw(k)});
+ claude.use('downloads').then(d=>{dls=d;print()});
+ claude.use('user').then(async u=>{if(u&&await u.can('data.write')===false){W=false;$('sv').disabled=true;$('tb').hidden=$('tnew').hidden=true;$('tnew').style.display='none';for(const k in PH)pdraw(k);draw()}}).catch(()=>{});
+ const to=setTimeout(()=>say('暫時無法取得資料，連線恢復後會自動顯示。'),10000);
+ db=await claude.use('db');if(!db){clearTimeout(to);say('請登入 Claude 帳號以填寫與查看紀錄。');return}
+ const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('')}draw()},sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string'));if(!s.metadata.fromCache)ok[k]=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新開啟此頁。')});
+ sub('tasks','t',a=>P=a.map(v=>({...v,need:String(v.need||NEED[0])})));sub('helps','h',a=>H=a);
+ db.collection('visits').orderBy('date','desc').limit(2000).onSnapshot(s=>{V=s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.name==='string'&&typeof v.store==='string');if(!s.metadata.fromCache)ok.v=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新開啟此頁。')})
+};
+const hot=window.claude?.hot;hot?.snapshot(()=>({f:F.map(k=>$('v-'+k).value),store,tk,ed,dT,g:G2.map(k=>$(k).value),te,he,re,need,tT,ts,pri,addt:document.body.classList.contains('addt'),PH,OLD,hb:!$('hb').hidden,rt:$('rt').textContent}));
+if(hot?.ready)hot.ready(d=>start(d||{}));else start(hot?.data??{});
+}
+</script></body></html>
