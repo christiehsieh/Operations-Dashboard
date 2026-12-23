@@ -117,6 +117,7 @@ const TASKS=['門市巡查','庫存及效期檢查','陳列與清潔檢查','缺
 const CATS=['門市營運管理','商品及庫存管理','招募、排班、出勤及薪資','教育訓練及 SOP','門市銷售數據分析','每月促銷活動規劃','會員點數及 XMART APP','加盟訓練及營運輔導','其他'];
 const ALLS='不分門店',PRI=['緊急','一般','不急'],STS=['未開始','進行中','已完成','延遲','待主管確認'],CLS={'未開始':'todo','待處理':'late','進行中':'doing','處理中':'doing','已完成':'done','延遲':'late','待主管確認':'wait'},NEED=['不需要','需要行政助理','需要主管'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),p2=n=>String(n).padStart(2,'0');
+const photoUrl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1200';
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date()),wd=s=>{const a=s.split('-');return'日一二三四五六'[new Date(+a[0],a[1]-1,+a[2]).getDay()]},sl=s=>s.replace(/-/g,'/'),ml=m=>m.slice(0,4)+' 年 '+(+m.slice(5))+' 月';
 const mn=t=>/^\d\d:\d\d$/.test(t||'')?+t.slice(0,2)*60+ +t.slice(3):null,stay=v=>{const a=mn(v.tin),b=mn(v.tout);return a!=null&&b!=null&&b>a?b-a:null},dur=m=>m==null?'':(m>=60?Math.floor(m/60)+' 小時':'')+(m%60?(m>=60?' ':'')+m%60+' 分':'');
 const txt=v=>[(Array.isArray(v.tasks)?v.tasks:[]).join('、'),v.note].filter(Boolean).join('；');
@@ -149,7 +150,7 @@ $('list').onclick=e=>{const{e:i,d}=e.target.dataset,v=V.find(x=>x.id===(i||d));i
  else{const{id,...b}=v;save(()=>db.doc('visits/'+id).delete(),'紀錄已刪除。',()=>save(()=>db.doc('visits/'+id).set(b),'已復原。'));if(ed===id)reset()}};
 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}},okId=x=>typeof x==='string'&&/^[\w-]{8,64}$/.test(x),pa=a=>(Array.isArray(a)?a:[]).filter(okId);
-const pics=(a,rm)=>pa(a).map((x,i)=>`<div class="pic"><button type="button" class="im" data-lb="${x}" aria-label="放大照片 ${i+1}"><img src="/_blob/${x}" alt="照片 ${i+1}" loading="lazy"></button>${rm?`<button type="button" class="rm" data-rm="${rm}" data-x="${x}" aria-label="移除照片 ${i+1}">×</button>`:''}</div>`).join('');
+const pics=(a,rm)=>pa(a).map((x,i)=>`<div class="pic"><button type="button" class="im" data-lb="${x}" aria-label="放大照片 ${i+1}"><img src="${photoUrl(x)}" alt="照片 ${i+1}" loading="lazy"></button>${rm?`<button type="button" class="rm" data-rm="${rm}" data-x="${x}" aria-label="移除照片 ${i+1}">×</button>`:''}</div>`).join('');
 const wipe=x=>as&&as.delete(x).catch(()=>{});
 const pdraw=k=>{$('ph-'+k).innerHTML=pics(PH[k],k)+(asN?'<small>您目前的權限無法上傳照片，請聯絡頁面擁有者。</small>':'');document.querySelector(`[data-pu="${k}"]`).hidden=!as;$('pm-'+k).textContent=UP[k]?'照片上傳中…':PH[k].length?`${PH[k].length}／${MAXP} 張`:`最多 ${MAXP} 張`;$(SVB[k]).disabled=!W||UP[k]>0};
 const pset=(k,a)=>{PH[k]=[...pa(a)];OLD[k]=[...PH[k]];pdraw(k)};
@@ -160,7 +161,7 @@ const PE={decode:'這張照片無法讀取，請改用 JPG 或 PNG。',too_large
 document.addEventListener('change',async e=>{const k=e.target.dataset?.pf;if(!k)return;const f=[...e.target.files];e.target.value='';let er='';const own=k==='t'?te:k==='h'?he:re;UP[k]++;pdraw(k);
  for(const x of f){if(PH[k].length>=MAXP){er=`每筆最多 ${MAXP} 張照片。`;break}try{const a=await as.upload(await shrink(x));if((k==='t'?te:k==='h'?he:re)!==own||(k==='r'&&!$('rd').open)){wipe(a.id);continue}PH[k].push(a.id);pdraw(k)}catch(q){er=PE[q?.code]||'照片上傳失敗，請再試一次。'}}
  UP[k]--;pdraw(k);if(er)$('pm-'+k).textContent=er});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lb],[data-rm]');if(!b)return;if(b.dataset.lb){$('lbi').src='/_blob/'+b.dataset.lb;$('lb').showModal();return}const k=b.dataset.rm,x=b.dataset.x;PH[k]=PH[k].filter(y=>y!==x);if(!OLD[k].includes(x))wipe(x);pdraw(k)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb],[data-rm]');if(!b)return;if(b.dataset.lb){$('lbi').src=photoUrl(b.dataset.lb);$('lb').showModal();return}const k=b.dataset.rm,x=b.dataset.x;PH[k]=PH[k].filter(y=>y!==x);if(!OLD[k].includes(x))wipe(x);pdraw(k)});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic'))t.alt='照片無法顯示'},true);
 $('lbx').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};
 
@@ -255,33 +256,64 @@ function paint(name,m){
 function print(){clearTimeout(pt);if($('s-print').hidden)return;pt=setTimeout(async()=>{const n=++seq,m=$('p-m').value,s=$('p-n').value,ps=s==='*'?names(m,src()):s?[s]:[];
  const t='XMART巡店紀錄表年月姓名：製表日期天數次門查停留時間合計未填完整（）一二三四五六到離任務內容小分由督導自行報並非打卡；請人資與出勤核對簽主管0123456789:/–…、，'+STS.join('')+NEED.join('')+STORES.join('')+ALLS+'【緊急】期限指定門店分類'+'件數已完成未處理中支援行政助理分類結果進度協助執行照片張見線上容寫後'+JSON.stringify(src().filter(v=>v.date.startsWith(m)));
  await Promise.race([Promise.all([400,500,700].map(w=>document.fonts.load(`${w} 14px "Noto Sans TC"`,t))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);if(n!==seq)return;
- pages=ps.flatMap(p=>paint(p,m));$('pv').replaceChildren(...pages);$('dl').disabled=!pages.length||!dls;
- $('pn').textContent=!pages.length?(ready?'這個月還沒有紀錄。':''):!dls?'目前無法下載檔案，請登入 Claude 後在瀏覽器開啟此頁。':m===today().slice(0,7)?'本月尚未結束，建議月底再列印正式版本。':''},120)}
+ pages=ps.flatMap(p=>paint(p,m));$('pv').replaceChildren(...pages);$('dl').disabled=!pages.length;
+ $('pn').textContent=!pages.length?(ready?'這個月還沒有紀錄。':''):false?'目前無法下載檔案。':m===today().slice(0,7)?'本月尚未結束，建議月底再列印正式版本。':''},120)}
 function pdf(cs){const en=new TextEncoder(),B=[],off=[];let n=0;const put=x=>{const b=typeof x==='string'?en.encode(x):x;B.push(b);n+=b.length},obj=(i,...x)=>{off[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${cs.length}/Kids[${cs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
  cs.forEach((v,i)=>{const k=3+i*3,j=Uint8Array.from(atob(v.toDataURL('image/jpeg',.92).split(',')[1]),h=>h.charCodeAt(0)),s='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+2} 0 R>>>>/Contents ${k+1} 0 R>>`);obj(k+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);obj(k+2,`<</Type/XObject/Subtype/Image/Width ${v.width}/Height ${v.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream')});
  const x=n,N=off.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(B,{type:'application/pdf'})}
-$('dl').onclick=async()=>{const b=$('dl');b.disabled=true;const s=$('p-n').value,w=s==='*'?'全部人員':s.replace(/[^\p{L}\p{N} _-]/gu,'');try{await dls.save({filename:`XMART${{v:'巡店',t:'任務',h:'支援'}[$('p-k').value]}紀錄表-${$('p-m').value}-${w}.pdf`,data:pdf(pages)});toast('已下載，開啟 PDF 即可列印。')}catch(e){toast(e?.code==='declined'?'已取消下載。':'無法下載，請改用電腦瀏覽器開啟。')}b.disabled=false};
+$('dl').onclick=()=>{const b=$('dl');b.disabled=true;const s=$('p-n').value,w=s==='*'?'全部人員':s.replace(/[^\p{L}\p{N} _-]/gu,'');try{const blob=pdf(pages),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`XMART${{v:'巡店',t:'任務',h:'支援'}[$('p-k').value]}紀錄表-${$('p-m').value}-${w}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('已下載，開啟 PDF 即可列印。')}catch(e){toast('無法下載，請改用電腦瀏覽器開啟。')}b.disabled=false};
 const route=()=>{const TB=['sum','fill','task','help','print'],x=location.hash.slice(1),h=TB.includes(x)?x:'sum';for(const k of TB)$('s-'+k).hidden=k!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));print()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const F=['name','date','tin','tout','note','other'],G2=['t-name','t-date','t-cat','t-title','t-st','t-prog','t-needt','t-res','h-from','h-title','h-due','r-by','r-st','r-reply','t-due'];
+const APP_URL='https://script.google.com/macros/s/AKfycbyX0d3ilcTjLOUjCQ-XBzYrsxffnVtovwAcH8wVqEHoyBaLVXQyVnKcOFDmQqaFx5v8/exec';
+const getApiKey=()=>{let k='';try{k=sessionStorage.getItem('xmart_api_key')||''}catch(e){}if(!k){k=prompt('請輸入 XMART Dashboard 共用存取碼：')||'';if(k){try{sessionStorage.setItem('xmart_api_key',k)}catch(e){}}}return k};
+const jsonp=(action,data={})=>new Promise((resolve,reject)=>{
+ const key=getApiKey(); if(!key){reject(new Error('ACCESS_CODE_REQUIRED'));return;}
+ const cb='xmart_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+ const script=document.createElement('script'); let timer=setTimeout(()=>finish(new Error('API_TIMEOUT')),25000);
+ const finish=(err,val)=>{clearTimeout(timer);try{delete window[cb]}catch(e){window[cb]=undefined}script.remove();err?reject(err):resolve(val)};
+ window[cb]=value=>value&&value.__error?finish(new Error(value.__error)):finish(null,value);
+ const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ script.onerror=()=>finish(new Error('API_CONNECTION_FAILED'));
+ script.src=APP_URL+'?action='+encodeURIComponent(action)+'&key='+encodeURIComponent(key)+'&callback='+encodeURIComponent(cb)+'&data='+encodeURIComponent(encoded);
+ document.head.appendChild(script);
+});
+const rpc=(fn,...args)=>{
+ if(fn==='apiList')return jsonp(fn,{collection:args[0]});
+ if(fn==='apiSet')return jsonp(fn,{collection:args[0],id:args[1],record:args[2]});
+ if(fn==='apiUpdate')return jsonp(fn,{collection:args[0],id:args[1],patch:args[2]});
+ if(fn==='apiDelete')return jsonp(fn,{collection:args[0],id:args[1]});
+ if(fn==='apiDeletePhoto')return jsonp(fn,{fileId:args[0]});
+ if(fn==='getAppInfo')return jsonp(fn,{});
+ return Promise.reject(new Error('UNSUPPORTED_API_METHOD'));
+};
+const makeId=()=> 'xmart_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);
+db={
+ collection:c=>({doc:()=>({id:makeId()}),orderBy:()=>({limit:()=>({onSnapshot:(cb,err)=>{const load=()=>rpc('apiList',c).then(a=>cb({docs:a.map(v=>({id:v.id,data:()=>{const z={...v};delete z.id;return z}})),metadata:{fromCache:false}})).catch(err||(()=>{}));load();setInterval(load,15000)}})})}),
+ doc:path=>{const [c,id]=path.split('/');return {set:v=>rpc('apiSet',c,id,v),update:v=>rpc('apiUpdate',c,id,v),delete:()=>rpc('apiDelete',c,id)}}
+};
+as={upload:async blob=>{
+ const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+ const name='xmart-'+Date.now()+'.jpg',mime=blob.type||'image/jpeg';
+ const started=await jsonp('uploadStart',{name:name,mimeType:mime});
+ const size=1800;
+ for(let i=0;i<data.length;i+=size) await jsonp('uploadChunk',{uploadId:started.uploadId,index:i/size,chunk:data.slice(i,i+size)});
+ return jsonp('uploadFinish',{uploadId:started.uploadId});
+},delete:id=>rpc('apiDeletePhoto',id)};
 const start=async h=>{
+ try{const info=await rpc('getAppInfo');window.XMART_USER=info.email;}catch(e){say('請使用 XMART 公司 Google Workspace 帳號登入。');return}
  try{const x=localStorage.getItem('xv-name');$('v-name').value=NAMES.includes(x)?x:''}catch{}
  if(h.f){F.forEach((k,i)=>$('v-'+k).value=h.f[i]||'');({store,tk,ed,dT}=h);if(ed){$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false}}
  $('t-name').value=$('h-from').value=ls('xw-督導')||$('v-name').value;
- if(h.g){G2.forEach((k,i)=>$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k];OLD[k]=h.OLD[k]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
+ if(h.g){G2.forEach((k,i)=>$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k]||[];OLD[k]=h.OLD[k]||[]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
  fresh();tfresh();nd();sp();for(const k in PH)pdraw(k);chips();route();draw();
- if(!window.claude?.use){say('此檢視無法連線資料庫，請在 Claude 開啟此頁。');return}
- claude.use('assets').then(a=>{as=a;asN=!a;for(const k in PH)pdraw(k)});
- claude.use('downloads').then(d=>{dls=d;print()});
- claude.use('user').then(async u=>{if(u&&await u.can('data.write')===false){W=false;$('sv').disabled=true;$('tb').hidden=$('tnew').hidden=true;$('tnew').style.display='none';for(const k in PH)pdraw(k);draw()}}).catch(()=>{});
- const to=setTimeout(()=>say('暫時無法取得資料，連線恢復後會自動顯示。'),10000);
- db=await claude.use('db');if(!db){clearTimeout(to);say('請登入 Claude 帳號以填寫與查看紀錄。');return}
- const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('')}draw()},sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string'));if(!s.metadata.fromCache)ok[k]=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新開啟此頁。')});
+ const to=setTimeout(()=>say('暫時無法取得資料，請重新整理頁面。'),10000);
+ const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('已連線 XMART 資料庫｜登入：'+window.XMART_USER)}draw()};
+ const sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string'));ok[k]=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新整理頁面。')});
  sub('tasks','t',a=>P=a.map(v=>({...v,need:String(v.need||NEED[0])})));sub('helps','h',a=>H=a);
- db.collection('visits').orderBy('date','desc').limit(2000).onSnapshot(s=>{V=s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.name==='string'&&typeof v.store==='string');if(!s.metadata.fromCache)ok.v=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新開啟此頁。')})
+ rpc('apiList','visits').then(a=>{V=a;ok.v=1;live()}).catch(()=>{clearTimeout(to);say('無法讀取巡店紀錄，請確認工作表與登入權限。')});
 };
-const hot=window.claude?.hot;hot?.snapshot(()=>({f:F.map(k=>$('v-'+k).value),store,tk,ed,dT,g:G2.map(k=>$(k).value),te,he,re,need,tT,ts,pri,addt:document.body.classList.contains('addt'),PH,OLD,hb:!$('hb').hidden,rt:$('rt').textContent}));
-if(hot?.ready)hot.ready(d=>start(d||{}));else start(hot?.data??{});
+start({});
 }
 </script></body></html>
