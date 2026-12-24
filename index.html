@@ -41,7 +41,8 @@ nav{display:flex;gap:2px;overflow-x:auto;margin-top:16px}nav a{flex:none;color:#
 <style>form{display:grid;gap:22px}.tm{display:flex;gap:6px}.tm input{flex:1}.tm button{flex:none}</style>
 <div class="band" id="fb"><div class="w"><form id="fm" novalidate>
 <h2 id="fh">新增巡店</h2>
-<div class="f"><label>姓名<input id="v-name" type="text" maxlength="40" autocomplete="name" placeholder="請輸入姓名"></label><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
+<div class="f"><input id="v-name" type="text" maxlength="40"
+placeholder="請輸入姓名"></label><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
 <div><div class="lb" id="l1">門店</div><div class="ch" id="stores" role="group" aria-labelledby="l1"></div><input id="v-other" maxlength="40" placeholder="輸入門店名稱" aria-label="其他門店名稱" style="margin-top:10px" hidden></div>
 <div class="f tms"><div><label for="v-tin">到店時間</label><div class="tm"><input id="v-tin" type="time"><button type="button" data-now="v-tin">現在</button></div></div><div><label for="v-tout">離店時間</label><div class="tm"><input id="v-tout" type="time"><button type="button" data-now="v-tout">現在</button></div></div></div>
 <div><div class="lb" id="l2">任務（可複選）</div><div class="ch" id="tasks" role="group" aria-labelledby="l2"></div><textarea id="v-note" maxlength="600" aria-label="任務說明" placeholder="其他任務或補充說明" style="margin-top:10px"></textarea></div>
