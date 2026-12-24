@@ -41,14 +41,13 @@ nav{display:flex;gap:2px;overflow-x:auto;margin-top:16px}nav a{flex:none;color:#
 <style>form{display:grid;gap:22px}.tm{display:flex;gap:6px}.tm input{flex:1}.tm button{flex:none}</style>
 <div class="band" id="fb"><div class="w"><form id="fm" novalidate>
 <h2 id="fh">新增巡店</h2>
-<div class="f"><input id="v-name" type="text" maxlength="40"
-placeholder="請輸入姓名"></label><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
+<div class="f"><label>姓名<input id="v-name" type="text" maxlength="40" autocomplete="name" placeholder="請輸入姓名"></label><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
 <div><div class="lb" id="l1">門店</div><div class="ch" id="stores" role="group" aria-labelledby="l1"></div><input id="v-other" maxlength="40" placeholder="輸入門店名稱" aria-label="其他門店名稱" style="margin-top:10px" hidden></div>
 <div class="f tms"><div><label for="v-tin">到店時間</label><div class="tm"><input id="v-tin" type="time"><button type="button" data-now="v-tin">現在</button></div></div><div><label for="v-tout">離店時間</label><div class="tm"><input id="v-tout" type="time"><button type="button" data-now="v-tout">現在</button></div></div></div>
 <div><div class="lb" id="l2">任務（可複選）</div><div class="ch" id="tasks" role="group" aria-labelledby="l2"></div><textarea id="v-note" maxlength="600" aria-label="任務說明" placeholder="其他任務或補充說明" style="margin-top:10px"></textarea></div>
 <div class="row"><button class="p" id="sv">儲存紀錄</button><button type="button" id="cx" hidden>取消修改</button><span id="err" role="alert" style="color:var(--bad);font-weight:500"></span></div>
 </form></div></div>
-<style>.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:14px}.hd label{width:170px}.it{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.it>div{overflow-wrap:anywhere}@media(max-width:640px){.it{grid-template-columns:minmax(0,1fr)}}</style>
+<style>.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:14px}.hd label{width:170px}#list{display:grid;gap:12px}.visit-card{display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #14284b0b}.visit-date{font-size:17px;font-weight:700;color:var(--ink)}.visit-date small{display:block;font-size:13px;font-weight:400;margin-top:2px}.visit-main{min-width:0}.visit-title{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-bottom:7px}.visit-title strong{font-size:17px}.visit-person{color:var(--mute);font-size:14px}.visit-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-bottom:7px;color:var(--mute);font-size:14px}.visit-meta span{white-space:nowrap}.visit-detail{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.visit-actions{display:flex;gap:7px}.visit-actions button{min-height:38px;padding:6px 12px}@media(max-width:640px){.visit-card{grid-template-columns:minmax(0,1fr);gap:8px}.visit-date{display:flex;gap:8px;align-items:baseline}.visit-date small{display:inline}.visit-actions{justify-content:flex-end}}</style>
 <div class="band soft"><div class="w"><div class="hd"><div><h2>巡店紀錄</h2><p class="m" id="cnt"></p></div><div class="row"><label>月份<select id="l-m"></select></label><label>姓名<select id="l-n"></select></label></div></div><div id="list"></div></div></div>
 </section>
 <section id="s-task" hidden>
@@ -119,7 +118,7 @@ const CATS=['門市營運管理','商品及庫存管理','招募、排班、出�
 const ALLS='不分門店',PRI=['緊急','一般','不急'],STS=['未開始','進行中','已完成','延遲','待主管確認'],CLS={'未開始':'todo','待處理':'late','進行中':'doing','處理中':'doing','已完成':'done','延遲':'late','待主管確認':'wait'},NEED=['不需要','需要行政助理','需要主管'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),p2=n=>String(n).padStart(2,'0');
 const photoUrl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1200';
-const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date()),wd=s=>{const a=s.split('-');return'日一二三四五六'[new Date(+a[0],a[1]-1,+a[2]).getDay()]},sl=s=>s.replace(/-/g,'/'),ml=m=>m.slice(0,4)+' 年 '+(+m.slice(5))+' 月';
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date()),dateKey=s=>{if(s instanceof Date)return iso(s);const x=String(s??'').trim();let m=x.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);if(m)return m[1]+'-'+p2(m[2])+'-'+p2(m[3]);const d=new Date(x);return Number.isNaN(d.getTime())?'':iso(d)},timeKey=s=>{if(s instanceof Date)return p2(s.getHours())+':'+p2(s.getMinutes());const x=String(s??'').trim();if(!x)return'';if(/^\d{1,2}:\d{2}/.test(x))return p2(x.slice(0,x.indexOf(':')))+x.slice(x.indexOf(':'),x.indexOf(':')+3);if(/^\d{4}-\d\d-\d\dT/.test(x)){const d=new Date(x);if(!Number.isNaN(d.getTime()))return p2(d.getHours())+':'+p2(d.getMinutes())}return''},wd=s=>{const k=dateKey(s);if(!k)return'';const a=k.split('-');return'日一二三四五六'[new Date(+a[0],+a[1]-1,+a[2]).getDay()]||''},sl=s=>dateKey(s).replace(/-/g,'/'),ml=m=>m.slice(0,4)+' 年 '+(+m.slice(5))+' 月';
 const mn=t=>/^\d\d:\d\d$/.test(t||'')?+t.slice(0,2)*60+ +t.slice(3):null,stay=v=>{const a=mn(v.tin),b=mn(v.tout);return a!=null&&b!=null&&b>a?b-a:null},dur=m=>m==null?'':(m>=60?Math.floor(m/60)+' 小時':'')+(m%60?(m>=60?' ':'')+m%60+' 分':'');
 const txt=v=>[(Array.isArray(v.tasks)?v.tasks:[]).join('、'),v.note].filter(Boolean).join('；');
 let P=[],H=[],as=null,asN=false,te='',he='',re='',need=NEED[0],tT=false,ts=[],pri='一般';const PH={t:[],h:[],r:[]},OLD={t:[],h:[],r:[]},UP={t:0,h:0,r:0},SVB={t:'tsv',h:'hsv',r:'rsv'},MAXP=8;
@@ -230,7 +229,7 @@ function draw(){
  $('names').innerHTML=[...new Set([...NAMES,...[...V,...P,...H].flatMap(who)])].map(n=>`<option value="${esc(n)}">`).join('');
  const m=$('l-m').value;opt($('l-n'),[['','全部人員'],...names(m).map(n=>[n,n])]);const n=$('l-n').value,L=V.filter(v=>v.date.startsWith(m)&&(!n||v.name===n)).sort(byT).reverse();
  $('cnt').textContent=L.length?`${new Set(L.map(v=>v.date)).size} 天，共 ${L.length} 次巡店`:'';
- $('list').innerHTML=L.map(v=>`<div class="it"><div><b>${sl(v.date).slice(5)}（${wd(v.date)}）</b><br><small>${esc(v.tin||'--:--')} – ${esc(v.tout||'--:--')}</small></div><div><b>${esc(v.store)}</b> <small>${esc(v.name)}${stay(v)?'，'+dur(stay(v)):''}</small><br>${esc(txt(v))}</div>${W?`<div class="row"><button data-e="${esc(v.id)}">修改</button><button data-d="${esc(v.id)}">刪除</button></div>`:''}</div>`).join('')||`<p class="m">${ready?'這個月還沒有巡店紀錄。':''}</p>`;
+ $('list').innerHTML=L.map(v=>`<article class="visit-card"><div class="visit-date">${esc(sl(v.date).slice(5)||'日期未填')}<small>${wd(v.date)?'星期'+wd(v.date):'日期格式待確認'}</small></div><div class="visit-main"><div class="visit-title"><strong>${esc(v.store||'未填門店')}</strong><span class="visit-person">督導：${esc(v.name||'未填姓名')}</span></div><div class="visit-meta"><span>到店：${esc(timeKey(v.tin)||'未填')}</span><span>離店：${esc(timeKey(v.tout)||'未填')}</span>${stay(v)?`<span>停留：${esc(dur(stay(v)))}</span>`:''}</div><div class="visit-detail">${esc(txt(v)||'未填寫巡店內容')}</div></div>${W?`<div class="visit-actions"><button data-e="${esc(v.id)}">修改</button><button data-d="${esc(v.id)}">刪除</button></div>`:''}</article>`).join('')||`<p class="m">${ready?'這個月還沒有巡店紀錄。':''}</p>`;
  $('fb').hidden=!W;const pm=$('p-m').value,ns=names(pm,src());opt($('p-n'),[...ns.map(x=>[x,x]),...(ns.length>1?[['*','全部人員（每人分頁）']]:[])]);summary();tasks();helps();print()}
 $('l-m').onchange=$('l-n').onchange=$('p-m').onchange=$('p-k').onchange=draw;$('p-n').onchange=()=>print();
 
@@ -311,7 +310,7 @@ const start=async h=>{
  const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('已連線 XMART 資料庫｜登入：'+window.XMART_USER)}draw()};
  const sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string'));ok[k]=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新整理頁面。')});
  sub('tasks','t',a=>P=a.map(v=>({...v,need:String(v.need||NEED[0])})));sub('helps','h',a=>H=a);
- rpc('apiList','visits').then(a=>{V=a;ok.v=1;live()}).catch(()=>{clearTimeout(to);say('無法讀取巡店紀錄，請確認工作表與登入權限。')});
+ rpc('apiList','visits').then(a=>{V=a.map(v=>({...v,date:dateKey(v.date),tin:timeKey(v.tin),tout:timeKey(v.tout)}));ok.v=1;live()}).catch(()=>{clearTimeout(to);say('無法讀取巡店紀錄，請確認工作表與登入權限。')});
 };
 start({});
 }
