@@ -150,15 +150,13 @@ $('list').onclick=e=>{const{e:i,d}=e.target.dataset,v=V.find(x=>x.id===(i||d));i
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}},okId=x=>typeof x==='string'&&/^[\w-]{8,64}$/.test(x),pa=a=>(Array.isArray(a)?a:[]).filter(okId);
 const pics=(a,rm)=>pa(a).map((x,i)=>`<div class="pic"><button type="button" class="im" data-lb="${x}" aria-label="放大照片 ${i+1}"><img src="${photoUrl(x)}" alt="照片 ${i+1}" loading="lazy"></button>${rm?`<button type="button" class="rm" data-rm="${rm}" data-x="${x}" aria-label="移除照片 ${i+1}">×</button>`:''}</div>`).join('');
 const wipe=x=>as&&as.delete(x).catch(()=>{});
-const pdraw=k=>{$('ph-'+k).innerHTML=pics(PH[k],k)+(asN?'<small>您目前的權限無法上傳照片，請聯絡頁面擁有者。</small>':'');document.querySelector(`[data-pu="${k}"]`).hidden=!as;$('pm-'+k).textContent=UP[k]?'照片上傳中…':PH[k].length?`${PH[k].length}／${MAXP} 張`:`最多 ${MAXP} 張`;$(SVB[k]).disabled=!W||UP[k]>0};
+const pdraw=k=>{$('ph-'+k).innerHTML=pics(PH[k],k)+(asN?'<small>您目前的權限無法上傳照片，請聯絡頁面擁有者。</small>':'');document.querySelector(`[data-pu="${k}"]`).hidden=!as;$('pm-'+k).textContent=typeof UP[k]==='string'?UP[k]:UP[k]?`照片上傳中… ${UP[k]}%`:PH[k].length?`${PH[k].length}／${MAXP} 張`:`最多 ${MAXP} 張`;$(SVB[k]).disabled=!W||UP[k]!==0};
 const pset=(k,a)=>{PH[k]=[...pa(a)];OLD[k]=[...PH[k]];pdraw(k)};
 const pdrop=k=>{PH[k].filter(x=>!OLD[k].includes(x)).forEach(wipe);pset(k,[])};
 const pkeep=(k,keep)=>OLD[k].filter(x=>!keep.includes(x)).forEach(wipe);
 const shrink=async f=>{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw{code:'decode'}}const z=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*z));c.height=Math.max(1,Math.round(b.height*z));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close?.();return new Promise((y,n)=>c.toBlob(q=>q?y(q):n({code:'decode'}),'image/jpeg',.82))};
-const PE={decode:'這張照片無法讀取，請改用 JPG 或 PNG。',too_large:'照片太大，請換一張。',quota_or_state:'照片空間已滿，請先刪除舊照片。',not_granted:'您沒有上傳照片的權限，請擁有者調整。',rate_limited:'上傳太頻繁，請稍後再試。'};
-document.addEventListener('change',async e=>{const k=e.target.dataset?.pf;if(!k)return;const f=[...e.target.files];e.target.value='';let er='';const own=k==='t'?te:k==='h'?he:re;UP[k]++;pdraw(k);
- for(const x of f){if(PH[k].length>=MAXP){er=`每筆最多 ${MAXP} 張照片。`;break}try{const a=await as.upload(await shrink(x));if((k==='t'?te:k==='h'?he:re)!==own||(k==='r'&&!$('rd').open)){wipe(a.id);continue}PH[k].push(a.id);pdraw(k)}catch(q){er=PE[q?.code]||'照片上傳失敗，請再試一次。'}}
- UP[k]--;pdraw(k);if(er)$('pm-'+k).textContent=er});
+const PE={decode:'這張照片無法讀取，請改用 JPG 或 PNG。',read:'無法讀取照片，請重新選擇。',too_large:'照片壓縮後仍超過 3MB，請換一張較小的照片。',quota_or_state:'照片空間已滿，請先刪除舊照片。',not_granted:'您沒有上傳照片的權限，請擁有者調整。',rate_limited:'上傳太頻繁，請稍後再試。'};
+document.addEventListener('change',async e=>{const k=e.target.dataset?.pf;if(!k)return;const f=[...e.target.files];e.target.value='';let er='';const own=k==='t'?te:k==='h'?he:re;UP[k]='準備照片…';pdraw(k);try{for(let n=0;n<f.length;n++){if(PH[k].length>=MAXP){er=`每筆最多 ${MAXP} 張照片。`;break}UP[k]='照片處理中…';pdraw(k);const blob=await shrink(f[n]);UP[k]='上傳中…';pdraw(k);const a=await as.upload(blob,pct=>{UP[k]=`照片上傳中 ${pct}%`;pdraw(k)});if((k==='t'?te:k==='h'?he:re)!==own||(k==='r'&&!$('rd').open)){wipe(a.id);continue}PH[k].push(a.id);pdraw(k)}}catch(q){er=PE[q?.code]||`照片上傳失敗：${q?.message||'請檢查網路、Apps Script 權限及 Drive 空間。'}`}finally{UP[k]=0;pdraw(k)}if(er)$('pm-'+k).textContent=er});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb],[data-rm]');if(!b)return;if(b.dataset.lb){$('lbi').src=photoUrl(b.dataset.lb);$('lb').showModal();return}const k=b.dataset.rm,x=b.dataset.x;PH[k]=PH[k].filter(y=>y!==x);if(!OLD[k].includes(x))wipe(x);pdraw(k)});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic'))t.alt='照片無法顯示'},true);
 $('lbx').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};
@@ -291,14 +289,15 @@ db={
  collection:c=>({doc:()=>({id:makeId()}),orderBy:()=>({limit:()=>({onSnapshot:(cb,err)=>{const load=()=>rpc('apiList',c).then(a=>cb({docs:a.map(v=>({id:v.id,data:()=>{const z={...v};delete z.id;return z}})),metadata:{fromCache:false}})).catch(err||(()=>{}));load();setInterval(load,15000)}})})}),
  doc:path=>{const [c,id]=path.split('/');return {set:v=>rpc('apiSet',c,id,v),update:v=>rpc('apiUpdate',c,id,v),delete:()=>rpc('apiDelete',c,id)}}
 };
-as={upload:async blob=>{
- const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+as={upload:async(blob,onProgress=()=>{})=>{
+ const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej({code:'read',message:'無法讀取照片檔案'});r.readAsDataURL(blob)});
+ if(data.length>3000000)throw {code:'too_large',message:'壓縮後照片仍超過 3MB，請換較小的照片。'};
  const name='xmart-'+Date.now()+'.jpg',mime=blob.type||'image/jpeg';
  const started=await jsonp('uploadStart',{name:name,mimeType:mime});
- const size=1800;
- for(let i=0;i<data.length;i+=size) await jsonp('uploadChunk',{uploadId:started.uploadId,index:i/size,chunk:data.slice(i,i+size)});
- return jsonp('uploadFinish',{uploadId:started.uploadId});
-},delete:id=>rpc('apiDeletePhoto',id)};
+ const size=6000,total=Math.ceil(data.length/size);
+ for(let i=0;i<total;i++){await jsonp('uploadChunk',{uploadId:started.uploadId,index:i,chunk:data.slice(i*size,(i+1)*size)});onProgress(Math.min(95,Math.round((i+1)/total*95)));}
+ const result=await jsonp('uploadFinish',{uploadId:started.uploadId});onProgress(100);return result;
+ },delete:id=>rpc('apiDeletePhoto',id)};
 const start=async h=>{
  try{const info=await rpc('getAppInfo');window.XMART_USER=info.email;}catch(e){say('請使用 XMART 公司 Google Workspace 帳號登入。');return}
  try{$('v-name').value=localStorage.getItem('xv-name')||''}catch{}
