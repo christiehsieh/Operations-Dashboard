@@ -41,7 +41,7 @@ nav{display:flex;gap:2px;overflow-x:auto;margin-top:16px}nav a{flex:none;color:#
 <style>form{display:grid;gap:22px}.tm{display:flex;gap:6px}.tm input{flex:1}.tm button{flex:none}</style>
 <div class="band" id="fb"><div class="w"><form id="fm" novalidate>
 <h2 id="fh">新增巡店</h2>
-<div class="f"><div><div class="lb" id="l0">姓名</div><div class="ch" id="vnames" role="group" aria-labelledby="l0"></div><input id="v-name" type="hidden"></div><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
+<div class="f"><label>姓名<input id="v-name" type="text" maxlength="40" autocomplete="name" placeholder="請輸入姓名"></label><label>日期<input id="v-date" type="date"></label></div><datalist id="names"></datalist>
 <div><div class="lb" id="l1">門店</div><div class="ch" id="stores" role="group" aria-labelledby="l1"></div><input id="v-other" maxlength="40" placeholder="輸入門店名稱" aria-label="其他門店名稱" style="margin-top:10px" hidden></div>
 <div class="f tms"><div><label for="v-tin">到店時間</label><div class="tm"><input id="v-tin" type="time"><button type="button" data-now="v-tin">現在</button></div></div><div><label for="v-tout">離店時間</label><div class="tm"><input id="v-tout" type="time"><button type="button" data-now="v-tout">現在</button></div></div></div>
 <div><div class="lb" id="l2">任務（可複選）</div><div class="ch" id="tasks" role="group" aria-labelledby="l2"></div><textarea id="v-note" maxlength="600" aria-label="任務說明" placeholder="其他任務或補充說明" style="margin-top:10px"></textarea></div>
@@ -130,14 +130,12 @@ $('toast').lastElementChild.onclick=()=>{undo?.();$('toast').hidden=true};
 const ERR={invalid_argument:'未儲存。您可能只有檢視權限，請擁有者調整權限。',quota_exceeded:'儲存空間已滿。'};
 const save=async(f,t,u)=>{if(!db){toast('尚未連線，內容還沒儲存。');return false}try{await f();toast(t,u);return true}catch(e){toast(ERR[e?.code]||'儲存失敗，請檢查網路後再試一次。');return false}};
 
-const vn=()=>{const c=$('v-name').value;$('vnames').innerHTML=[...NAMES,...(c&&!NAMES.includes(c)?[c]:[])].map(x=>`<button type="button" data-vn="${esc(x)}" aria-pressed="${x===c}">${esc(x)}</button>`).join('')};
-$('vnames').onclick=e=>{const x=e.target.dataset.vn;if(!x)return;$('v-name').value=x;for(const b of $('vnames').children)b.setAttribute('aria-pressed',b.dataset.vn===x)};
-const chips=()=>{vn();const b=(k,x,on)=>`<button type="button" data-${k}="${esc(x)}" aria-pressed="${on}">${esc(x)}</button>`;$('stores').innerHTML=[...STORES,'其他'].map(x=>b('s',x,store===x)).join('');$('tasks').innerHTML=TASKS.map(x=>b('t',x,tk.includes(x))).join('');$('v-other').hidden=store!=='其他'};
+const chips=()=>{const b=(k,x,on)=>`<button type="button" data-${k}="${esc(x)}" aria-pressed="${on}">${esc(x)}</button>`;$('stores').innerHTML=[...STORES,'其他'].map(x=>b('s',x,store===x)).join('');$('tasks').innerHTML=TASKS.map(x=>b('t',x,tk.includes(x))).join('');$('v-other').hidden=store!=='其他'};
 $('stores').onclick=e=>{const x=e.target.dataset.s;if(!x)return;store=x;for(const b of $('stores').children)b.setAttribute('aria-pressed',b.dataset.s===x);$('v-other').hidden=x!=='其他';if(x==='其他')$('v-other').focus()};
 $('tasks').onclick=e=>{const x=e.target.dataset.t;if(!x)return;tk=tk.includes(x)?tk.filter(y=>y!==x):[...tk,x];e.target.setAttribute('aria-pressed',tk.includes(x))};
 document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{const d=new Date();$(b.dataset.now).value=p2(d.getHours())+':'+p2(d.getMinutes())});
 $('v-date').onchange=()=>dT=true;const fresh=()=>{if(!dT&&!ed)$('v-date').value=today()};addEventListener('focus',fresh);
-const reset=()=>{ed='';if(!NAMES.includes($('v-name').value))$('v-name').value='';store='';tk=[];dT=false;for(const k of['tin','tout','note','other'])$('v-'+k).value='';fresh();$('fh').textContent='新增巡店';$('sv').textContent='儲存紀錄';$('cx').hidden=true;$('err').textContent='';chips()};$('cx').onclick=reset;
+const reset=()=>{ed='';$('v-name').value=ls('xv-name')||$('v-name').value;store='';tk=[];dT=false;for(const k of['tin','tout','note','other'])$('v-'+k).value='';fresh();$('fh').textContent='新增巡店';$('sv').textContent='儲存紀錄';$('cx').hidden=true;$('err').textContent='';chips()};$('cx').onclick=reset;
 $('fm').onsubmit=async e=>{e.preventDefault();if($('sv').disabled)return;fresh();
  const g=k=>$('v-'+k).value.trim(),st=store==='其他'?g('other'):store,v={date:g('date'),name:g('name'),store:st,tin:g('tin'),tout:g('tout'),tasks:TASKS.filter(x=>tk.includes(x)).concat(tk.filter(x=>!TASKS.includes(x))),note:g('note')};
  const er=!v.name?'請選擇姓名。':!v.date?'請選擇日期。':v.date>today()?'日期還沒到，請於巡店當天填寫。':!st?'請選擇門店。':!v.tasks.length&&!v.note?'請選擇或填寫任務。':v.tin&&v.tout&&mn(v.tout)<=mn(v.tin)?'離店時間需晚於到店時間。':'';
@@ -146,7 +144,7 @@ $('fm').onsubmit=async e=>{e.preventDefault();if($('sv').disabled)return;fresh()
  if(await save(()=>db.doc('visits/'+id).set(v),`${st} 的紀錄已儲存。`)){try{localStorage.setItem('xv-name',v.name)}catch{}$('l-m').dataset.want=v.date.slice(0,7);reset();draw()}
  $('sv').disabled=!W};
 $('list').onclick=e=>{const{e:i,d}=e.target.dataset,v=V.find(x=>x.id===(i||d));if(!v)return;
- if(i){ed=i;store=STORES.includes(v.store)?v.store:'其他';tk=[...(v.tasks||[])].filter(x=>TASKS.includes(x));const ex=(v.tasks||[]).filter(x=>!TASKS.includes(x));$('v-other').value=store==='其他'?v.store:'';for(const k of['name','date','tin','tout'])$('v-'+k).value=v[k]||'';$('v-note').value=[...ex,v.note].filter(Boolean).join('；');$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false;$('err').textContent='';chips();$('fb').scrollIntoView();$('vnames').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+ if(i){ed=i;store=STORES.includes(v.store)?v.store:'其他';tk=[...(v.tasks||[])].filter(x=>TASKS.includes(x));const ex=(v.tasks||[]).filter(x=>!TASKS.includes(x));$('v-other').value=store==='其他'?v.store:'';for(const k of['name','date','tin','tout'])$('v-'+k).value=v[k]||'';$('v-note').value=[...ex,v.note].filter(Boolean).join('；');$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false;$('err').textContent='';chips();$('fb').scrollIntoView();$('v-name').focus({preventScroll:true})}
  else{const{id,...b}=v;save(()=>db.doc('visits/'+id).delete(),'紀錄已刪除。',()=>save(()=>db.doc('visits/'+id).set(b),'已復原。'));if(ed===id)reset()}};
 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}},okId=x=>typeof x==='string'&&/^[\w-]{8,64}$/.test(x),pa=a=>(Array.isArray(a)?a:[]).filter(okId);
@@ -266,7 +264,7 @@ $('dl').onclick=()=>{const b=$('dl');b.disabled=true;const s=$('p-n').value,w=s=
 const route=()=>{const TB=['sum','fill','task','help','print'],x=location.hash.slice(1),h=TB.includes(x)?x:'sum';for(const k of TB)$('s-'+k).hidden=k!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));print()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const F=['name','date','tin','tout','note','other'],G2=['t-name','t-date','t-cat','t-title','t-st','t-prog','t-needt','t-res','h-from','h-title','h-due','r-by','r-st','r-reply','t-due'];
-const APP_URL='https://script.google.com/macros/s/AKfycbyX0d3ilcTjLOUjCQ-XBzYrsxffnVtovwAcH8wVqEHoyBaLVXQyVnKcOFDmQqaFx5v8/exec';
+const APP_URL='https://script.google.com/a/macros/xmart-group.com/s/AKfycbyX0d3ilcTjLOUjCQ-XBzYrsxffnVtovwAcH8wVqEHoyBaLVXQyVnKcOFDmQqaFx5v8/exec';
 const getApiKey=()=>{let k='';try{k=sessionStorage.getItem('xmart_api_key')||''}catch(e){}if(!k){k=prompt('請輸入 XMART Dashboard 共用存取碼：')||'';if(k){try{sessionStorage.setItem('xmart_api_key',k)}catch(e){}}}return k};
 const jsonp=(action,data={})=>new Promise((resolve,reject)=>{
  const key=getApiKey(); if(!key){reject(new Error('ACCESS_CODE_REQUIRED'));return;}
@@ -303,7 +301,7 @@ as={upload:async blob=>{
 },delete:id=>rpc('apiDeletePhoto',id)};
 const start=async h=>{
  try{const info=await rpc('getAppInfo');window.XMART_USER=info.email;}catch(e){say('請使用 XMART 公司 Google Workspace 帳號登入。');return}
- try{const x=localStorage.getItem('xv-name');$('v-name').value=NAMES.includes(x)?x:''}catch{}
+ try{$('v-name').value=localStorage.getItem('xv-name')||''}catch{}
  if(h.f){F.forEach((k,i)=>$('v-'+k).value=h.f[i]||'');({store,tk,ed,dT}=h);if(ed){$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false}}
  $('t-name').value=$('h-from').value=ls('xw-督導')||$('v-name').value;
  if(h.g){G2.forEach((k,i)=>$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k]||[];OLD[k]=h.OLD[k]||[]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
