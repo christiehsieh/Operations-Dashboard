@@ -293,9 +293,11 @@ as={upload:async(blob,onProgress=()=>{})=>{
  const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej({code:'read',message:'無法讀取照片檔案'});r.readAsDataURL(blob)});
  if(data.length>3000000)throw {code:'too_large',message:'壓縮後照片仍超過 3MB，請換較小的照片。'};
  const name='xmart-'+Date.now()+'.jpg',mime=blob.type||'image/jpeg';
- const started=await jsonp('uploadStart',{name:name,mimeType:mime});
- const size=20000,total=Math.ceil(data.length/size);
- for(let i=0;i<total;i++){await jsonp('uploadChunk',{uploadId:started.uploadId,index:i,chunk:data.slice(i*size,(i+1)*size)});onProgress(Math.min(95,Math.round((i+1)/total*95)));}
+ const size=40000,total=Math.ceil(data.length/size);
+ const started=await jsonp('uploadStart',{name:name,mimeType:mime,totalParts:total});
+ let next=0,done=0;
+ const worker=async()=>{while(true){const i=next++;if(i>=total)return;await jsonp('uploadChunk',{uploadId:started.uploadId,index:i,chunk:data.slice(i*size,(i+1)*size)});done++;onProgress(Math.min(95,Math.round(done/total*95)));}};
+ await Promise.all(Array.from({length:Math.min(3,total)},()=>worker()));
  const result=await jsonp('uploadFinish',{uploadId:started.uploadId});onProgress(100);return result;
  },delete:id=>rpc('apiDeletePhoto',id)};
 const start=async h=>{
