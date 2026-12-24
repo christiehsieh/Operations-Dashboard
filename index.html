@@ -154,7 +154,7 @@ const pdraw=k=>{$('ph-'+k).innerHTML=pics(PH[k],k)+(asN?'<small>您目前的權�
 const pset=(k,a)=>{PH[k]=[...pa(a)];OLD[k]=[...PH[k]];pdraw(k)};
 const pdrop=k=>{PH[k].filter(x=>!OLD[k].includes(x)).forEach(wipe);pset(k,[])};
 const pkeep=(k,keep)=>OLD[k].filter(x=>!keep.includes(x)).forEach(wipe);
-const shrink=async f=>{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw{code:'decode'}}const z=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*z));c.height=Math.max(1,Math.round(b.height*z));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close?.();return new Promise((y,n)=>c.toBlob(q=>q?y(q):n({code:'decode'}),'image/jpeg',.82))};
+const shrink=async f=>{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw{code:'decode'}}const z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*z));c.height=Math.max(1,Math.round(b.height*z));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close?.();return new Promise((y,n)=>c.toBlob(q=>q?y(q):n({code:'decode'}),'image/jpeg',.76))};
 const PE={decode:'這張照片無法讀取，請改用 JPG 或 PNG。',read:'無法讀取照片，請重新選擇。',too_large:'照片壓縮後仍超過 3MB，請換一張較小的照片。',quota_or_state:'照片空間已滿，請先刪除舊照片。',not_granted:'您沒有上傳照片的權限，請擁有者調整。',rate_limited:'上傳太頻繁，請稍後再試。'};
 document.addEventListener('change',async e=>{const k=e.target.dataset?.pf;if(!k)return;const f=[...e.target.files];e.target.value='';let er='';const own=k==='t'?te:k==='h'?he:re;UP[k]='準備照片…';pdraw(k);try{for(let n=0;n<f.length;n++){if(PH[k].length>=MAXP){er=`每筆最多 ${MAXP} 張照片。`;break}UP[k]='照片處理中…';pdraw(k);const blob=await shrink(f[n]);UP[k]='上傳中…';pdraw(k);const a=await as.upload(blob,pct=>{UP[k]=`照片上傳中 ${pct}%`;pdraw(k)});if((k==='t'?te:k==='h'?he:re)!==own||(k==='r'&&!$('rd').open)){wipe(a.id);continue}PH[k].push(a.id);pdraw(k)}}catch(q){er=PE[q?.code]||`照片上傳失敗：${q?.message||'請檢查網路、Apps Script 權限及 Drive 空間。'}`}finally{UP[k]=0;pdraw(k)}if(er)$('pm-'+k).textContent=er});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb],[data-rm]');if(!b)return;if(b.dataset.lb){$('lbi').src=photoUrl(b.dataset.lb);$('lb').showModal();return}const k=b.dataset.rm,x=b.dataset.x;PH[k]=PH[k].filter(y=>y!==x);if(!OLD[k].includes(x))wipe(x);pdraw(k)});
@@ -294,7 +294,7 @@ as={upload:async(blob,onProgress=()=>{})=>{
  if(data.length>3000000)throw {code:'too_large',message:'壓縮後照片仍超過 3MB，請換較小的照片。'};
  const name='xmart-'+Date.now()+'.jpg',mime=blob.type||'image/jpeg';
  const started=await jsonp('uploadStart',{name:name,mimeType:mime});
- const size=6000,total=Math.ceil(data.length/size);
+ const size=20000,total=Math.ceil(data.length/size);
  for(let i=0;i<total;i++){await jsonp('uploadChunk',{uploadId:started.uploadId,index:i,chunk:data.slice(i*size,(i+1)*size)});onProgress(Math.min(95,Math.round((i+1)/total*95)));}
  const result=await jsonp('uploadFinish',{uploadId:started.uploadId});onProgress(100);return result;
  },delete:id=>rpc('apiDeletePhoto',id)};
@@ -307,7 +307,13 @@ const start=async h=>{
  fresh();tfresh();nd();sp();for(const k in PH)pdraw(k);chips();route();draw();
  const to=setTimeout(()=>say('暫時無法取得資料，請重新整理頁面。'),10000);
  const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('已連線 XMART 資料庫｜登入：'+window.XMART_USER)}draw()};
- const sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string'));ok[k]=1;live()},()=>{clearTimeout(to);say('資料連線中斷，請重新整理頁面。')});
+ const sub=(c,k,f)=>db.collection(c).orderBy('date','desc').limit(2000).onSnapshot(s=>{
+   const rows=s.docs.map(d=>{
+     const v=d.data();
+     return {...v,id:d.id,date:dateKey(v.date),due:dateKey(v.due),done:dateKey(v.done),hon:dateKey(v.hon)};
+   }).filter(v=>/^\d{4}-\d\d-\d\d$/.test(v.date)&&typeof v.title==='string'&&typeof v.st==='string'&&typeof(k==='t'?v.name:v.from)==='string');
+   f(rows);ok[k]=1;live();
+ },()=>{clearTimeout(to);say('資料連線中斷，請重新整理頁面。')});
  sub('tasks','t',a=>P=a.map(v=>({...v,need:String(v.need||NEED[0])})));sub('helps','h',a=>H=a);
  rpc('apiList','visits').then(a=>{V=a.map(v=>({...v,date:dateKey(v.date),tin:timeKey(v.tin),tout:timeKey(v.tout)}));ok.v=1;live()}).catch(()=>{clearTimeout(to);say('無法讀取巡店紀錄，請確認工作表與登入權限。')});
 };
