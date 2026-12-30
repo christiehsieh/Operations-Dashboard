@@ -349,6 +349,77 @@ button.p{background:linear-gradient(130deg,#9874d0,#785bb7);border-color:#8b6ac2
 @media(max-width:640px){.team-mascots{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;gap:8px 15px}.team-friend{padding:1px 5px 5px}.team-label{max-width:136px}.team-art{width:112px}.team-hero p{margin-bottom:13px}}
 
 </style>
+<style>
+/* Larger type for day-to-day use, without altering A4 print/export. */
+@media screen {
+ :root{--mute:#5e536f}
+ body{font-size:18px;line-height:1.65}
+ h2,.card-title,#sm-t{font-size:28px;line-height:1.4}
+ .q h3,.cd h3{font-size:21px;line-height:1.45}
+ .m,small,.section-context,.legend,.hero-label,#msg{font-size:16px;line-height:1.6}
+ .hero-label{letter-spacing:.05em;color:#6e5593}
+ .brandhead h1{font-size:23px}
+ .brandhead p{font-size:12px;letter-spacing:.06em}
+ .header-tag{font-size:14px}
+ nav a{font-size:18px;font-weight:700}
+ #sm-n>div{font-size:16px;line-height:1.5;font-weight:650}
+ #sm-n b{font-size:40px;letter-spacing:-.025em}
+ .q>b{font-size:18px;line-height:1.1}
+ .q small,.q .staff-pill,.cd .top small,.st .r,.st .r small,.visit-date small,.visit-meta{font-size:16px;line-height:1.55}
+ .tg{font-size:16px}
+ .store-identity,.staff-pill,.visit-person,.visit-detail,.cd dl,.cd dt,.cd dd,.rp{font-size:18px;line-height:1.6}
+ .team-hero p{font-size:18px}
+ .team-label strong,.staff-choice strong{font-size:21px}
+ .team-label small,.staff-choice small,.team-action{font-size:16px;line-height:1.45}
+ .hero-kicker{font-size:14px;letter-spacing:.12em}
+ label,.lb{font-size:18px;line-height:1.5}
+ label>*,input,select,textarea{font-size:18px;font-weight:500}
+ input::placeholder,textarea::placeholder{color:#746985}
+ button,.ch button,#tasks button,#stores button,#tstore button,#need button,#tpri button,.q button,.visit-actions button,.fl{font-size:18px;line-height:1.45}
+ input,select,textarea,button,.ch button{min-height:50px}
+ .q button,.visit-actions button{min-height:46px}
+ #stores,#tstore{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+ #tasks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .staff-choice{min-height:178px!important}
+ .store-icon small{font-size:12px}
+ .store-icon{min-height:48px}
+ #bdg{font-size:12px}
+ @media (min-width:641px) and (max-width:1200px){
+  header .w{flex-wrap:wrap}
+  nav{max-width:100%}
+  nav a{font-size:17px;padding-inline:11px}
+  #sm-n{grid-template-columns:repeat(3,minmax(0,1fr))}
+ }
+ @media (max-width:640px){
+  body{font-size:18px}
+  h2,.card-title,#sm-t{font-size:26px}
+  .brandhead h1{font-size:20px}
+  .brandhead p{font-size:11px}
+  nav a{font-size:15px;line-height:1.4;padding-inline:1px}
+  #msg,.hero-label,.section-context,.m,small,.legend{font-size:16px}
+  .team-label strong,.staff-choice strong{font-size:18px}
+  .team-label small,.staff-choice small,.team-action{font-size:16px}
+  .team-hero p{font-size:17px}
+  .hero-kicker{font-size:12px;letter-spacing:.06em}
+  .staff-choice{min-height:154px!important}
+  #vnames,#tnames{gap:6px}
+  #stores,#tstore,#tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #stores button,#tstore button,#tasks button,#need button,#tpri button{font-size:16px;min-height:54px;overflow-wrap:anywhere}
+  #stores button,#tstore button{gap:5px}
+  .store-icon{min-height:43px}
+  .store-icon small{font-size:11px}
+  .q h3,.cd h3{font-size:20px}
+  .q small,.q .staff-pill,.cd .top small,.tg,.visit-meta,.visit-date small,.st .r,.st .r small{font-size:16px}
+  .q button,.visit-actions button,.fl{font-size:16px}
+  #sm-n b{font-size:38px}
+  #sm-n>div{font-size:16px}
+  .visit-date{font-size:18px;flex-wrap:wrap}
+  .st .r{overflow-wrap:anywhere}
+  #bdg{font-size:11px}
+ }
+}
+
+</style>
 <div id="toast" role="status" hidden><span></span><button>復原</button></div>
 <script>
 {
