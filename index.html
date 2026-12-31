@@ -438,7 +438,7 @@ button.p{background:linear-gradient(130deg,#9874d0,#785bb7);border-color:#8b6ac2
 const NAMES=['KRIS','CHRISTIE','ALICIA'];
 const STORES=['新竹明湖','新竹德威','台南科工','高雄湖內'];
 const TASKS=['門市巡查','庫存及效期檢查','陳列與清潔檢查','缺失改善追蹤','促銷活動檢查','人員訓練與輔導','會議或溝通'];
-const CATS=['門市營運管理','商品及庫存管理','招募、排班、出勤及薪資','教育訓練及 SOP','門市銷售數據分析','每月促銷活動規劃','會員點數及 XMART APP','加盟訓練及營運輔導','其他'];
+const CATS=[["門市營運","Store Operations"],["巡店管理","Store Inspection"],["人事管理","Human Resources"],["排班與出勤","Scheduling & Attendance"],["教育訓練","Training"],["SOP 與文件","SOP & Documentation"],["商品與庫存","Product & Inventory"],["盤點管理","Stocktaking"],["設備與維修","Equipment & Maintenance"],["採購與耗材","Purchasing & Supplies"],["客訴與客服","Customer Service"],["會員與 APP","Membership & APP"],["行銷與促銷","Marketing & Promotion"],["數據與報表","Data & Reporting"],["財務與費用","Finance & Expenses"],["專案與其他","Projects & Others"]];
 const ALLS='不分門店',PRI=['緊急','一般','不急'],STS=['未開始','進行中','已完成','延遲','待主管確認'],CLS={'未開始':'todo','待處理':'late','進行中':'doing','處理中':'doing','已完成':'done','延遲':'late','待主管確認':'wait'},NEED=['不需要','需要行政助理','需要主管'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),p2=n=>String(n).padStart(2,'0');
 const photoUrls=id=>{const q=encodeURIComponent(id);return ['https://drive.google.com/thumbnail?id='+q+'&sz=w1200','https://drive.google.com/uc?export=view&id='+q,'https://drive.google.com/uc?id='+q+'&export=download']};
@@ -535,7 +535,7 @@ document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.d
 $('lbx').onclick=()=>$('lb').close();$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').close()};
 
 // 任務
-$('t-cat').innerHTML='<option value="">未分類</option>'+CATS.map(x=>`<option>${x}</option>`).join('');$('t-st').innerHTML=STS.map(x=>`<option>${x}</option>`).join('');$('t-st').value='進行中';
+const setTaskCategory=(value='')=>{const s=$('t-cat'),v=String(value||'');s.replaceChildren(new Option('未分類 / Uncategorized',''),...CATS.map(([zh,en])=>new Option(zh+' / '+en,zh)));if(v&&!CATS.some(([zh])=>zh===v))s.add(new Option(v+'（原分類）',v));s.value=v};setTaskCategory();$('t-st').innerHTML=STS.map(x=>`<option>${x}</option>`).join('');$('t-st').value='進行中';
 const sto=v=>(Array.isArray(v.stores)?v.stores:[]).filter(x=>typeof x==='string'),stx=v=>sto(v).join('、')||'未指定門店',dn=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>x-(i===1)))-Date.UTC(...a.split('-').map((x,i)=>x-(i===1))))/864e5);
 const sp=()=>{const f=(k,x,on)=>`<button type="button" data-${k}="${x}" aria-pressed="${on}">${k==="ts"?shopBadge(x):""}${x}</button>`;$('tstore').innerHTML=[...STORES,ALLS,...ts.filter(x=>!STORES.includes(x)&&x!==ALLS)].map(x=>f('ts',esc(x),ts.includes(x))).join('');$('tpri').innerHTML=PRI.map(x=>f('pr',x,pri===x)).join('')};
 const re2=(k,x)=>{sp();document.querySelector(`[data-${k}="${CSS.escape(x)}"]`)?.focus()};
@@ -558,7 +558,7 @@ const nd=()=>{$('need').innerHTML=NEED.map(x=>`<button type="button" data-n="${x
 $('need').onclick=e=>{const x=e.target.dataset.n;if(!x)return;need=x;nd();if(need!==NEED[0])$('t-needt').focus()};
 $('t-date').onchange=()=>tT=true;const tfresh=()=>{if(!tT&&!te)$('t-date').value=today()};addEventListener('focus',tfresh);
 const tform=on=>{document.body.classList.toggle('addt',on);if(on){renderTaskStaff();$('tb').scrollIntoView()}};$('tnew').onclick=()=>tform(true);
-const treset=()=>{const b=document.body.classList.contains('addt');tform(false);if(b&&innerWidth<=640&&!$('s-task').hidden)scrollTo(0,0);te='';tT=false;need=NEED[0];for(const k of['title','prog','needt','res','cat'])$('t-'+k).value='';$('t-due').value='';ts=[];pri='一般';sp();$('t-st').value='進行中';tfresh();$('th').textContent='新增任務';$('tsv').textContent='儲存任務';$('tcx').hidden=true;$('terr').textContent='';nd();pset('t',[]);renderTaskStaff()};$('tcx').onclick=()=>{pdrop('t');treset()};
+const treset=()=>{const b=document.body.classList.contains('addt');tform(false);if(b&&innerWidth<=640&&!$('s-task').hidden)scrollTo(0,0);te='';tT=false;need=NEED[0];for(const k of['title','prog','needt','res'])$('t-'+k).value='';setTaskCategory();$('t-due').value='';ts=[];pri='一般';sp();$('t-st').value='進行中';tfresh();$('th').textContent='新增任務';$('tsv').textContent='儲存任務';$('tcx').hidden=true;$('terr').textContent='';nd();pset('t',[]);renderTaskStaff()};$('tcx').onclick=()=>{pdrop('t');treset()};
 const sync=async(id,v)=>{const k='t_'+id,o=H.find(x=>x.id===k);if(v&&v.need===NEED[1]){if(o)await db.doc('helps/'+k).update({from:v.name,title:v.needt,up:Date.now()});else await db.doc('helps/'+k).set({date:today(),from:v.name,title:v.needt,due:'',ph:[],st:'待處理',by:'',reply:'',rph:[],hon:'',task:id,at:Date.now(),up:Date.now()})}else if(o&&o.st==='待處理'&&!o.reply)await db.doc('helps/'+k).delete()};
 $('tf').onsubmit=async e=>{e.preventDefault();if($('tsv').disabled)return;tfresh();const g=k=>$('t-'+k).value.trim(),o=P.find(x=>x.id===te),v={name:g('name'),date:g('date'),cat:g('cat'),title:g('title'),st:g('st'),prog:g('prog'),need,needt:need===NEED[0]?'':g('needt'),res:g('res'),ph:[...PH.t],stores:[...STORES,ALLS].filter(x=>ts.includes(x)).concat(ts.filter(x=>!STORES.includes(x)&&x!==ALLS)),pri,due:g('due')};
  const er=!v.name?'請選擇任務人員。':!v.date?'請選擇日期。':!v.stores.length?'請選擇門店。':!v.title?'請填寫任務內容。':need!==NEED[0]&&!v.needt?'請說明需要什麼協助。':v.st==='已完成'&&!v.res?'請填寫任務結果，再設為已完成。':'';$('terr').textContent=er;if(er)return;
@@ -572,7 +572,7 @@ function tasks(){const sf=$('t-s').value,L=fil(P.filter(v=>!sf||sto(v).includes(
 const gone=(c,id,a)=>setTimeout(()=>{if(ready&&!(c==='tasks'?P:H).some(x=>x.id===id))a.forEach(wipe)},9500);
 const rmv=(c,v,t,x)=>{const{id,...b}=v;return save(async()=>{await db.doc(c+'/'+id).delete();await x?.()},t,()=>save(async()=>{await db.doc(c+'/'+id).set(b);if(c==='tasks')await sync(id,b)},'已復原。')).then(k=>k&&gone(c,id,[...pa(v.ph),...pa(v.rph)]))};
 $('tl').onclick=e=>{const{te:a,td:d}=e.target.dataset,v=P.find(x=>x.id===(a||d));if(!v)return;if(d){if(te===d)treset();rmv('tasks',v,'任務已刪除。',()=>sync(v.id,null));return}tedit(v)};
-const tedit=v=>{tform(true);pdrop('t');te=v.id;ts=[...sto(v)];pri=PRI.includes(v.pri)?v.pri:'一般';$('t-due').value=v.due||'';sp();need=NEED.includes(v.need)?v.need:NEED[0];for(const k of['name','date','cat','title','st','prog','needt','res'])$('t-'+k).value=v[k]||'';renderTaskStaff();$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false;$('terr').textContent='';nd();pset('t',v.ph);$('tb').scrollIntoView();if(innerWidth>640)$('t-prog').focus({preventScroll:true})};
+const tedit=v=>{tform(true);pdrop('t');te=v.id;ts=[...sto(v)];pri=PRI.includes(v.pri)?v.pri:'一般';$('t-due').value=v.due||'';sp();need=NEED.includes(v.need)?v.need:NEED[0];for(const k of['name','date','title','st','prog','needt','res'])$('t-'+k).value=v[k]||'';setTaskCategory(v.cat);renderTaskStaff();$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false;$('terr').textContent='';nd();pset('t',v.ph);$('tb').scrollIntoView();if(innerWidth>640)$('t-prog').focus({preventScroll:true})};
 $('t-f').onchange=()=>tasks();
 
 // 支援
@@ -678,7 +678,7 @@ const start=async h=>{
  try{$('v-name').value=localStorage.getItem('xv-name')||''}catch{}
  if(h.f){F.forEach((k,i)=>$('v-'+k).value=h.f[i]||'');({store,tk,ed,dT}=h);if(ed){$('fh').textContent='修改巡店';$('sv').textContent='儲存修改';$('cx').hidden=false}}
  $('t-name').value=$('h-from').value=ls('xw-督導')||$('v-name').value;
- if(h.g){G2.forEach((k,i)=>$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k]||[];OLD[k]=h.OLD[k]||[]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
+ if(h.g){G2.forEach((k,i)=>k==='t-cat'?setTaskCategory(h.g[i]):$(k).value=h.g[i]||'');({te,he,re,need,tT}=h);ts=h.ts||[];if(h.addt)tform(true);pri=h.pri||'一般';for(const k in PH){PH[k]=h.PH[k]||[];OLD[k]=h.OLD[k]||[]}if(te){$('th').textContent='更新任務';$('tsv').textContent='儲存更新';$('tcx').hidden=false}if(he)$('hh').textContent='修改支援';$('hb').hidden=!h.hb;if(re){$('rt').textContent=h.rt;$('rd').showModal()}}
  fresh();tfresh();nd();sp();for(const k in PH)pdraw(k);chips();renderTaskStaff();renderHelpStaff();renderReplyStaff();route();draw();
  const to=setTimeout(()=>say('暫時無法取得資料，請重新整理頁面。'),10000);
  const ok={},live=()=>{if(ok.v&&ok.t&&ok.h){ready=true;clearTimeout(to);say('已連線 XMART 資料庫｜登入：'+window.XMART_USER)}draw()};
